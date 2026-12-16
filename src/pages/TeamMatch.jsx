@@ -21,6 +21,7 @@ function TeamMatch() {
       return [];
     }
   });
+  const [showSentRequests, setShowSentRequests] = useState(false);
 
   /* CHAT */
 
@@ -594,28 +595,43 @@ const confirmDelete = () => {
               {/* SENT REQUESTS */}
 
         <section className="teammatch-requests-section">
-          <h2>Sent Requests ({sentRequests.length})</h2>
-
-          {sentRequests.length === 0 ? (
-            <p>You haven't sent any connection requests yet.</p>
-          ) : (
-            sentRequests.map((student) => (
-              <div
-                className="teammatch-request-item"
-                key={student.name}
-              >
-                <div>
-                  <strong>{student.name}</strong>
-                  <p>{student.course} • {student.year}</p>
-                </div>
-
-                <button
-                  onClick={() => deleteRequest(student.name)}
+          <h2
+              onClick={() => setShowSentRequests((previous) => !previous)}
+              style={{ cursor: "pointer" }}
+              role="button"
+              tabIndex={0}
+              aria-expanded={showSentRequests}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setShowSentRequests((previous) => !previous);
+                }
+              }}
+            >
+              Sent Requests ({sentRequests.length}) {showSentRequests ? "▲" : "▼"}
+            </h2>
+          {showSentRequests && (
+            sentRequests.length === 0 ? (
+              <p>You haven't sent any connection requests yet.</p>
+            ) : (
+              sentRequests.map((student) => (
+                <div
+                  className="teammatch-request-item"
+                  key={student.name}
                 >
-                  Remove
-                </button>
-              </div>
-            ))
+                  <div>
+                    <strong>{student.name}</strong>
+                    <p>{student.course} • {student.year}</p>
+                  </div>
+
+                  <button
+                      onClick={() => deleteRequest(student.name)}
+                    >
+                      Remove
+                    </button>
+                </div>
+              ))
+            )
           )}
         </section>
 
