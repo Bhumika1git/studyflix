@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import useTheme from '../context/useTheme';
+import '../styles/learning.css';
 import './sharedStyles.css';
 
 const Settings = () => {
@@ -485,7 +486,7 @@ const Settings = () => {
   );
 
   return (
-    <>
+    <div className="studyflix-page">
       <Navbar />
 
       {/* Floating In-App Toast Notification */}
@@ -612,7 +613,7 @@ const Settings = () => {
 
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

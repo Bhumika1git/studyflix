@@ -113,12 +113,12 @@ function NotesViewer() {
       <main className="sf-notes-viewer">
         <div className="sf-notes-viewer-content">
           <Link className="sf-notes-back-link" to="/learning">
-            Back to Learning Resources
+            <span aria-hidden="true">←</span> Back to Learning Resources
           </Link>
 
           <header className="sf-notes-header">
             <div>
-              <p className="sf-notes-kicker">StudyFlix Notes</p>
+              <p className="sf-notes-kicker">StudyFlix Notes • PDF Reader</p>
               <h1>{title}</h1>
             </div>
             {isValidPdf && (
@@ -130,12 +130,23 @@ function NotesViewer() {
                 >
                   Open in new tab
                 </a>
-                <a href={pdfPath} download={pdfPath.split("/").pop()}>
+                <a
+                  className="sf-notes-primary-action"
+                  href={pdfPath}
+                  download={pdfPath.split("/").pop()}
+                >
                   Download PDF
                 </a>
               </div>
             )}
           </header>
+
+          {isValidPdf && (
+            <p className="sf-notes-mobile-tip">
+              Tip: On mobile browsers, tap <strong>Open in new tab</strong> or{" "}
+              <strong>Download PDF</strong> to scroll through all pages smoothly.
+            </p>
+          )}
 
           {status === "checking" && (
             <p className="sf-notes-message" role="status">

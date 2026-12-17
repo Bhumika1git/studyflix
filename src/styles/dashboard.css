@@ -435,29 +435,6 @@
   }
 }
 
-@media (max-width: 640px) {
-  .dashboard-page .sf-navbar {
-    flex-wrap: wrap;
-  }
-
-  .dashboard-page .sf-navbar > nav {
-    order: 3;
-    flex: 1 0 100%;
-  }
-
-  .dashboard-page .sf-nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 0.25rem;
-  }
-
-  .dashboard-page .sf-nav-link {
-    padding: 0.45rem 0.65rem;
-    font-size: 0.75rem;
-  }
-}
-
 @media (max-width: 600px) {
   .dashboard-content {
     width: min(100% - 2rem, var(--content-width));

@@ -21,7 +21,7 @@ function TeamMatch() {
       return [];
     }
   });
-  const [showSentRequests, setShowSentRequests] = useState(false);
+  const [showSentRequests, setShowSentRequests] = useState(true);
 
   /* CHAT */
 
@@ -63,6 +63,10 @@ function TeamMatch() {
 
   /* FILTER STUDENTS */
 
+  const sentStudentNames = new Set(
+    sentRequests.map((item) => item.name)
+  );
+
   const filteredStudents = students.filter((student) => {
     const search = searchTerm.toLowerCase();
 
@@ -76,7 +80,9 @@ function TeamMatch() {
       selectedSkill === "All" ||
       student.skills.includes(selectedSkill);
 
-    return matchesSearch && matchesSkill;
+    const notAlreadyRequested = !sentStudentNames.has(student.name);
+
+    return matchesSearch && matchesSkill && notAlreadyRequested;
   });
 
   /* CURRENT STUDENT */
@@ -243,16 +249,16 @@ const confirmDelete = () => {
     if (dragX > 120) {
       setSwipeDirection("right");
 
-    addRequest(current);
+      addRequest(current);
 
       setMessage(
         `Connection request sent to ${current.name}! ❤️`
       );
 
       setTimeout(() => {
-        setCurrentStudent(
-          (currentStudent + 1) %
-            filteredStudents.length
+        const remainingCount = filteredStudents.length - 1;
+        setCurrentStudent((prev) =>
+          remainingCount > 0 ? prev % remainingCount : 0
         );
 
         setDragX(0);
@@ -322,9 +328,9 @@ const confirmDelete = () => {
       `Connection request sent to ${displayedStudent.name}! ❤️`
     );
 
-    setCurrentStudent(
-      (currentStudent + 1) %
-        filteredStudents.length
+    const remainingCount = filteredStudents.length - 1;
+    setCurrentStudent((prev) =>
+      remainingCount > 0 ? prev % remainingCount : 0
     );
   };
 

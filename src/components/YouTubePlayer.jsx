@@ -190,8 +190,7 @@ export default function YouTubePlayer({
           width: "100%",
           height: "100%",
           playerVars: {
-            autoplay: 1,
-            mute: 1,
+            autoplay: 0,
             controls: 1,
             playsinline: 1,
             rel: 0,
@@ -202,7 +201,6 @@ export default function YouTubePlayer({
             onReady(event) {
               if (cancelled) return;
               clearInitializationTimeout();
-              event.target.mute?.();
 
               const iframe = event.target.getIframe?.();
               if (iframe) {

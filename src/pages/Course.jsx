@@ -177,7 +177,7 @@ function CoursePage({ course }) {
                 key={`${activeVideo.youtubeId}-${activeStartSecond}`}
                 width="100%"
                 height="100%"
-                src={`https://www.youtube.com/embed/${activeVideo.youtubeId}?si=B8Rd4_2RjFQLZehI&start=${activeStartSecond}&autoplay=1`}
+                src={`https://www.youtube.com/embed/${activeVideo.youtubeId}?enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}&rel=0&playsinline=1&start=${activeStartSecond}&autoplay=0`}
                 title={activeVideo.title}
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import useDeviceViewport from "./context/useDeviceViewport";
 
 const Landing = lazy(() => import("./pages/Landing"));
 const AuthFlow = lazy(() => import("./pages/AuthFlow"));
@@ -42,6 +43,8 @@ function RouteLoadingFallback() {
 }
 
 function App() {
+  useDeviceViewport();
+
   return (
     <BrowserRouter>
       <Suspense fallback={<RouteLoadingFallback />}>

@@ -13,6 +13,7 @@
   --sf-radius-full: 9999px;
 
   width: 100%;
+  overflow-x: clip;
   text-align: left;
   box-sizing: border-box;
   display: flex;
@@ -27,6 +28,7 @@
 .sf-navbar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 24px;
   padding: 16px 28px;
   border-bottom: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
@@ -34,6 +36,95 @@
   position: sticky;
   top: 0;
   z-index: 50;
+}
+
+.sf-navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sf-sidebar-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid color-mix(in srgb, var(--text) 24%, transparent);
+  border-radius: var(--sf-radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sf-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 90;
+}
+
+.sf-mobile-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(280px, 82vw);
+  background: var(--bg);
+  border-right: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+  z-index: 100;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.sf-mobile-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+}
+
+.sf-sidebar-close {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--text) 24%, transparent);
+  border-radius: var(--sf-radius-sm);
+  color: var(--text);
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sf-mobile-sidebar-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sf-mobile-sidebar-link {
+  display: block;
+  padding: 12px 14px;
+  border-radius: var(--sf-radius-sm);
+  text-decoration: none;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.sf-mobile-sidebar-link.active {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  font-weight: 600;
 }
 
 .sf-brand {
@@ -59,6 +150,7 @@
 
 .sf-navbar > .theme-toggle {
   flex-shrink: 0;
+  margin-left: auto;
 }
 
 .sf-nav-link {
@@ -644,10 +736,16 @@
 /* Two-column layout for player and episode syllabus */
 .sf-course-layout {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 32px;
   padding: 32px;
+  width: 100%;
+  max-width: 100%;
   box-sizing: border-box;
+}
+
+.sf-course-layout > * {
+  min-width: 0;
 }
 
 /* Interactive Player Viewport */
@@ -655,6 +753,8 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
+  width: 100%;
 }
 
 .sf-video-viewport {
@@ -1167,7 +1267,10 @@
 .sf-video-viewport.sf-youtube-viewport {
   position: relative;
   width: 100%;
+  max-width: 100%;
+  min-height: 210px;
   aspect-ratio: 16 / 9;
+  height: var(--video-height, auto);
   background: #090a0f;
   border-radius: var(--sf-radius-lg);
   overflow: hidden;
@@ -1177,10 +1280,14 @@
 }
 
 .sf-youtube-iframe {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
   border: none;
+  z-index: 1;
+  pointer-events: auto;
 }
 
 /* Video Info under the Player */
@@ -1954,14 +2061,20 @@
   }
 }
 
+@media (max-width: 980px) {
+  .sf-sidebar-toggle {
+    display: inline-flex;
+  }
+
+  .sf-navbar > nav {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .sf-navbar {
     padding: 12px 16px;
     gap: 12px;
-  }
-
-  .sf-nav-links {
-    display: none; /* Collapsed for compact mobile header */
   }
 
   .sf-page-title {
@@ -1980,11 +2093,52 @@
     padding: 16px;
   }
 
+  .sf-course-banner-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .sf-course-banner-main {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .sf-course-banner-stats {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sf-course-switcher {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .sf-course-select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
   .sf-course-banner-title {
     font-size: 24px;
   }
 
   .sf-course-layout {
+    padding: 14px;
+    gap: 18px;
+  }
+
+  .sf-video-info-card {
     padding: 16px;
+  }
+
+  .sf-track-pills-bar {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

@@ -29,7 +29,7 @@ import LandingFooter from "../components/LandingFooter";
  */
 export default function Landing() {
   return (
-    <div className="landing-page">
+    <div className="landing-page" id="top">
       <header className="landing-navbar">
         <StudyFlixLogo className="landing-navbar-brand" />
 

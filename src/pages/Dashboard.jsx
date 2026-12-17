@@ -109,7 +109,7 @@ function Dashboard() {
 
   return (
     <div className="studyflix-page dashboard-page">
-      <Navbar />
+      <Navbar enableMobileSidebar />
 
       <main className="dashboard-content">
         <section className="dashboard-hero" aria-labelledby="dashboard-title">
