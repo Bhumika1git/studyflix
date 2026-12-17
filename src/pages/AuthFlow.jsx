@@ -68,12 +68,13 @@ const AuthFlow = () => {
     return { score: 4, label: 'Strong', color: '#10b981', width: '100%' };
   }, [formData.password]);
 
-  // Auto-focus input using useRef when view or role changes
+  // Auto-focus input on desktop without scrolling or triggering mobile zoom
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) return;
     if (role && view === 'login') {
-      emailInputRef.current?.focus();
+      emailInputRef.current?.focus({ preventScroll: true });
     } else if (role && view === 'signup') {
-      firstNameInputRef.current?.focus();
+      firstNameInputRef.current?.focus({ preventScroll: true });
     }
   }, [role, view]);
 

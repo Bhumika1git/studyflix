@@ -193,7 +193,8 @@
 
 .select-input:disabled {
   cursor: not-allowed;
-  background: #f9f9f9;
+  background: color-mix(in srgb, var(--text) 6%, var(--bg));
+  color: var(--muted);
 }
 
 .password-container {
@@ -673,4 +674,58 @@
 .auth-container .auth-footer-link,
 .auth-container .terms-link {
   color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .auth-container {
+    padding: 84px 14px 32px;
+    justify-content: flex-start;
+  }
+
+  .auth-logo {
+    top: 20px;
+    left: 16px;
+  }
+
+  .auth-container > .theme-toggle {
+    top: 18px;
+    right: 16px;
+  }
+
+  .auth-form {
+    padding: 22px 16px;
+    gap: 14px;
+  }
+
+  .auth-title,
+  .login-title,
+  .role-selection-title {
+    font-size: 30px;
+  }
+
+  .auth-flow-title {
+    font-size: 24px;
+  }
+
+  .form-row,
+  .form-row-small-gap {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .role-selection-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .auth-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+  }
+
+  .auth-footer-back-link {
+    margin-right: 0;
+  }
 }
