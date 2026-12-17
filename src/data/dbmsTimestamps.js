@@ -38,8 +38,8 @@ const RAW_DBMS_TIMESTAMPS = [
 
 export const DBMS_TIMESTAMPS = RAW_DBMS_TIMESTAMPS.map((item) => {
   const sec = timeToSeconds(item.time);
-  let categoryId = "fundamentals";
-  let categoryLabel = "DB Concepts & Tables";
+  let categoryId;
+  let categoryLabel;
 
   if (item.id <= 7) {
     categoryId = "fundamentals";

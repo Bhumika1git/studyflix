@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import SyllabusChecklist from "../components/SyllabusChecklist";
@@ -14,11 +14,13 @@ import "../styles/learning.css";
 
 export default function Course() {
   const { courseId: paramCourseId } = useParams();
-  const navigate = useNavigate();
+  const course = getCourseById(paramCourseId || "java-programming");
 
-  // Active course
-  const currentCourseId = paramCourseId || "java-programming";
-  const course = getCourseById(currentCourseId);
+  return <CoursePage key={course.id} course={course} />;
+}
+
+function CoursePage({ course }) {
+  const navigate = useNavigate();
 
   // Available 3 video options for this course
   const videoOptions = useMemo(() => getCourseVideoOptions(course.id), [course.id]);
@@ -43,21 +45,9 @@ export default function Course() {
   const [timestampSearch, setTimestampSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
 
-  // Reset local state whenever course changes
-  useEffect(() => {
-    setSelectedOptionId(videoOptions[0]?.id || null);
-    setActiveStartSecond(0);
-    setTimestampSearch("");
-    setSelectedCategory("all");
-  }, [course.id, videoOptions]);
-
   // Handle switching courses via selector
   const handleCourseSwitch = (newId) => {
     navigate(`/course/${newId}`);
-    setSelectedOptionId(null);
-    setActiveStartSecond(0);
-    setTimestampSearch("");
-    setSelectedCategory("all");
   };
 
   // Switch curated video option
@@ -448,7 +438,7 @@ export default function Course() {
         </section>
 
         {/* Right Column: Full Course Syllabus Checklist */}
-        <SyllabusChecklist courseId={course.id} />
+        <SyllabusChecklist key={course.id} courseId={course.id} />
       </div>
     </div>
   );

@@ -31,6 +31,7 @@ export default function Navbar() {
                 <Link
                   to={link.path}
                   className={`sf-nav-link ${isActive ? "active" : ""}`}
+                  aria-current={isActive ? "page" : undefined}
                 >
                   {link.name}
                 </Link>
@@ -38,6 +39,29 @@ export default function Navbar() {
             );
           })}
         </ul>
+        <details className="sf-mobile-nav">
+          <summary>Menu</summary>
+          <ul className="sf-mobile-menu">
+            {navLinks.map((link) => {
+              const isActive =
+                location.pathname === link.path ||
+                (link.path === "/course" &&
+                  location.pathname.startsWith("/course"));
+
+              return (
+                <li key={link.path}>
+                  <Link
+                    to={link.path}
+                    className={`sf-nav-link ${isActive ? "active" : ""}`}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
       </nav>
 
       <ThemeToggle />

@@ -47,8 +47,8 @@ const RAW_DSA_TIMESTAMPS = [
 
 export const DSA_TIMESTAMPS = RAW_DSA_TIMESTAMPS.map((item) => {
   const sec = timeToSeconds(item.time);
-  let categoryId = "complexity";
-  let categoryLabel = "Complexity & Arrays";
+  let categoryId;
+  let categoryLabel;
 
   if (item.id <= 8) {
     categoryId = "complexity";

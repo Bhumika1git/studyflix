@@ -46,8 +46,8 @@ const RAW_PYTHON_TIMESTAMPS = [
 
 export const PYTHON_TIMESTAMPS = RAW_PYTHON_TIMESTAMPS.map((item) => {
   const sec = timeToSeconds(item.time);
-  let categoryId = "basics";
-  let categoryLabel = "Basics & Variables";
+  let categoryId;
+  let categoryLabel;
 
   if (item.id <= 10) {
     categoryId = "basics";

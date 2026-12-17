@@ -49,8 +49,8 @@ const RAW_REACT_TIMESTAMPS = [
 
 export const REACT_TIMESTAMPS = RAW_REACT_TIMESTAMPS.map((item) => {
   const sec = timeToSeconds(item.time);
-  let categoryId = "basics";
-  let categoryLabel = "React Basics & JSX";
+  let categoryId;
+  let categoryLabel;
 
   if (item.id <= 10) {
     categoryId = "basics";

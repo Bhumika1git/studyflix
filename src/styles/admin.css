@@ -1,0 +1,304 @@
+.admin-page {
+  min-height: 100vh;
+  color: var(--text);
+}
+
+.admin-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.8rem max(1rem, 4vw);
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+  background: var(--bg);
+}
+
+.admin-navbar nav {
+  display: flex;
+  flex: 1;
+  gap: 1rem;
+}
+
+.admin-navbar nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+}
+
+.admin-navbar nav a:hover {
+  color: var(--accent);
+}
+
+.admin-content {
+  width: min(var(--content-width), calc(100% - (var(--page-padding) * 2)));
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 5rem) 0;
+}
+
+.admin-intro {
+  max-width: 48rem;
+  margin-bottom: 2rem;
+}
+
+.admin-kicker {
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.admin-intro h1 {
+  margin: 0 0 0.75rem;
+  color: var(--text);
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1;
+}
+
+.admin-intro > p:not(.admin-kicker) {
+  color: var(--muted);
+}
+
+.admin-demo-notice,
+.admin-message {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  color: var(--text) !important;
+}
+
+.admin-error {
+  border-color: #b42318;
+}
+
+.admin-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(17rem, 0.8fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.admin-catalogue,
+.admin-editor {
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+}
+
+.admin-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-section-heading h2,
+.admin-editor h2 {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.admin-record-count {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.admin-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.7fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.admin-filters label,
+.admin-editor form label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.admin-filters input,
+.admin-filters select,
+.admin-editor input,
+.admin-editor select,
+.admin-editor textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.admin-editor textarea {
+  resize: vertical;
+}
+
+.admin-course-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.admin-course-item {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+}
+
+.admin-course-copy {
+  min-width: 0;
+}
+
+.admin-course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.admin-course-copy h3 {
+  margin: 0.4rem 0;
+  color: var(--text);
+  font-size: 1.3rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.admin-course-copy > p {
+  color: var(--muted);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.admin-status {
+  padding: 0.15rem 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+}
+
+.admin-status-published {
+  color: var(--accent);
+}
+
+.admin-status-draft {
+  color: var(--muted);
+}
+
+.admin-course-actions,
+.admin-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.admin-course-actions {
+  flex-shrink: 0;
+  flex-direction: column;
+}
+
+.admin-course-actions button,
+.admin-form-actions button {
+  min-height: 44px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--text) 24%, transparent);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.76rem;
+}
+
+.admin-course-actions button:hover,
+.admin-form-actions button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.admin-course-actions .admin-delete-button {
+  color: var(--accent);
+}
+
+.admin-editor form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.admin-save-button {
+  border-color: var(--accent) !important;
+  background: var(--accent) !important;
+  color: var(--ink) !important;
+}
+
+.admin-save-button:hover {
+  filter: brightness(0.94);
+}
+
+.admin-empty {
+  padding: 2rem 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+}
+
+.admin-empty h3 {
+  color: var(--text);
+}
+
+.admin-empty p {
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .admin-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-content {
+    width: calc(100% - 2rem);
+  }
+
+  .admin-navbar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .admin-navbar nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .admin-navbar > .theme-toggle {
+    margin-left: auto;
+  }
+
+  .admin-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-course-item {
+    flex-direction: column;
+  }
+
+  .admin-course-actions {
+    width: 100%;
+    flex-direction: row;
+  }
+}

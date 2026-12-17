@@ -1,32 +1,68 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Landing from "./pages/Landing";
-import AuthFlow from "./pages/AuthFlow";
-import Settings from "./pages/Settings";
-import Onboarding from "./pages/Onboarding";
-import Dashboard from "./pages/Dashboard";
-import Course from "./pages/Course";
-import Learning from "./pages/Learning";
-import Progress from "./pages/Progress";
-import TeamMatch from "./pages/TeamMatch";
+const Landing = lazy(() => import("./pages/Landing"));
+const AuthFlow = lazy(() => import("./pages/AuthFlow"));
+const Settings = lazy(() => import("./pages/Settings"));
+const Onboarding = lazy(() => import("./pages/Onboarding"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Course = lazy(() => import("./pages/Course"));
+const Learning = lazy(() => import("./pages/Learning"));
+const Progress = lazy(() => import("./pages/Progress"));
+const TeamMatch = lazy(() => import("./pages/TeamMatch"));
+const Admin = lazy(() => import("./pages/Admin"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const NotesViewer = lazy(() => import("./pages/NotesViewer"));
+
+function RouteLoadingFallback() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      style={{
+        minHeight: "100vh",
+        display: "grid",
+        placeItems: "center",
+        color: "var(--text)",
+        fontFamily: "var(--font-body)"
+      }}
+    >
+      <span
+        style={{
+          padding: "0.65rem 1rem",
+          borderLeft: "3px solid var(--accent)",
+          background: "var(--surface)",
+          borderRadius: "0.25rem"
+        }}
+      >
+        Loading page…
+      </span>
+    </div>
+  );
+}
 
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Landing />} />
-        <Route path="/login" element={<AuthFlow />} />
-        <Route path="/signup" element={<AuthFlow />} />
-        <Route path="/auth" element={<AuthFlow />} />
-        <Route path="/settings" element={<Settings />} />
-        <Route path="/onboarding" element={<Onboarding />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/course" element={<Course />} />
-        <Route path="/course/:courseId" element={<Course />} />
-        <Route path="/learning" element={<Learning />} />
-        <Route path="/progress" element={<Progress />} />
-        <Route path="/teammatch" element={<TeamMatch />} />
-      </Routes>
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/login" element={<AuthFlow />} />
+          <Route path="/signup" element={<AuthFlow />} />
+          <Route path="/auth" element={<AuthFlow />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="/onboarding" element={<Onboarding />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/course" element={<Course />} />
+          <Route path="/course/:courseId" element={<Course />} />
+          <Route path="/learning" element={<Learning />} />
+          <Route path="/notes" element={<NotesViewer />} />
+          <Route path="/progress" element={<Progress />} />
+          <Route path="/teammatch" element={<TeamMatch />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

@@ -100,8 +100,8 @@ const RAW_TIMESTAMPS = [
 
 export const JAVA_TIMESTAMPS = RAW_TIMESTAMPS.map((item) => {
   const sec = timeToSeconds(item.time);
-  let categoryId = "basics";
-  let categoryLabel = "Basics & Logic";
+  let categoryId;
+  let categoryLabel;
 
   if (item.id >= 1 && item.id <= 20) {
     categoryId = "basics";

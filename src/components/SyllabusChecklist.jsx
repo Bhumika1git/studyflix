@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { getCourseById } from "../data/coursesData";
 
 export default function SyllabusChecklist({ courseId }) {
@@ -17,16 +17,6 @@ export default function SyllabusChecklist({ courseId }) {
 
   // Track collapsed state per module ID
   const [collapsedMap, setCollapsedMap] = useState({});
-
-  // When courseId changes, re-read localStorage
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(`studyflix_syllabus_${courseId}`);
-      setCheckedMap(saved ? JSON.parse(saved) : {});
-    } catch {
-      setCheckedMap({});
-    }
-  }, [courseId]);
 
   // Persist checked state to localStorage
   const handleToggleTopic = (topicKey) => {
