@@ -364,17 +364,23 @@ const AuthFlow = () => {
           <option value="Alumni">Alumni</option>
           <option value="Guest">Guest</option>
         </select>
-        <input
-          type="date"
-          name="dob"
-          value={formData.dob}
-          onChange={handleChange}
-          required
-          max={today}
-          disabled={loading}
-          className="form-input signup-dob-input"
-          style={{ color: formData.dob ? 'inherit' : '#999' }}
-        />
+        <div className="signup-dob-field">
+          <label htmlFor="authflow-dob" className="signup-dob-label">
+            Date of Birth
+          </label>
+          <input
+            id="authflow-dob"
+            type="date"
+            name="dob"
+            value={formData.dob}
+            onChange={handleChange}
+            required
+            max={today}
+            disabled={loading}
+            className="form-input signup-dob-input"
+            style={{ color: formData.dob ? 'inherit' : '#999' }}
+          />
+        </div>
       </div>
 
       <div className="form-row">
@@ -495,7 +501,7 @@ const AuthFlow = () => {
 
       {/* Make the native calendar icon white on the dark "screen" theme */}
       {theme === 'screen' && (
-        <style>{`.signup-dob-input::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }`}</style>
+        <style>{`:root[data-theme="screen"] .signup-dob-input::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }`}</style>
       )}
 
       {/* Logo */}

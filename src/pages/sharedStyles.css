@@ -152,6 +152,8 @@
 
 .form-input {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   padding: 12px 14px;
   border-radius: 6px;
   border: 1px solid #d1d5db;
@@ -160,6 +162,33 @@
   box-sizing: border-box;
   color: var(--text);
   outline: none;
+}
+
+.signup-dob-field {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.signup-dob-label {
+  display: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: left;
+}
+
+.signup-dob-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  display: block;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .login-input {
@@ -711,6 +740,10 @@
   .form-row-small-gap {
     flex-direction: column;
     gap: 12px;
+  }
+
+  .signup-dob-label {
+    display: block;
   }
 
   .role-selection-buttons {

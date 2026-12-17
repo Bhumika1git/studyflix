@@ -217,7 +217,7 @@
   }
 
   .landing-hero-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-xl);
 
     min-height: auto;
@@ -225,7 +225,11 @@
     padding-block: var(--space-xl);
   }
 
+  .landing-hero-layout > * {
+    min-width: 0;
+  }
+
   .landing-hero-title {
-    font-size: clamp(3rem, 14vw, 5rem);
+    font-size: clamp(2.35rem, 11vw, 3.8rem);
   }
 }

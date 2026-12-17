@@ -134,7 +134,7 @@ const Signup = () => {
 
       {/* Make the native calendar icon white on the dark "screen" theme */}
       {theme === 'screen' && (
-        <style>{`.signup-dob-input::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }`}</style>
+        <style>{`:root[data-theme="screen"] .signup-dob-input::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }`}</style>
       )}
       
       {/* Logo in top left corner */}
@@ -232,17 +232,23 @@ const Signup = () => {
             <option value="Alumni">Alumni</option>
           </select>
 
-          <input
-            type="date"
-            name="dob"
-            value={formData.dob}
-            onChange={handleChange}
-            required
-            max={today}
-            disabled={loading}
-            className="form-input signup-dob-input"
-            style={{ color: formData.dob ? 'inherit' : '#999' }}
-          />
+          <div className="signup-dob-field">
+            <label htmlFor="signup-dob" className="signup-dob-label">
+              Date of Birth
+            </label>
+            <input
+              id="signup-dob"
+              type="date"
+              name="dob"
+              value={formData.dob}
+              onChange={handleChange}
+              required
+              max={today}
+              disabled={loading}
+              className="form-input signup-dob-input"
+              style={{ color: formData.dob ? 'inherit' : '#999' }}
+            />
+          </div>
         </div>
 
         <select
