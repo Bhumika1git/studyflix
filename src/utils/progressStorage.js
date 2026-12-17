@@ -8,12 +8,12 @@ const DEFAULT_INITIAL_STATE = {
   lastActiveOptionId: "java-best-overall",
   courses: {
     "java-programming": {
-      completedEpisodes: ["java-mod-1", "java-mod-2"],
-      progressPercent: 35
+      completedEpisodes: [],
+      progressPercent: 0
     },
     "react-development": {
-      completedEpisodes: ["react-mod-1"],
-      progressPercent: 20
+      completedEpisodes: [],
+      progressPercent: 0
     },
     "python-essentials": {
       completedEpisodes: [],
@@ -204,6 +204,10 @@ export function getCourseSyllabusProgress(courseId) {
   }
 }
 
+export function getActualCourseProgress(courseId) {
+  return getCourseSyllabusProgress(courseId).percent;
+}
+
 /**
  * Retrieves data for the "Continue Learning" banner on the Learning dashboard.
  */
@@ -213,16 +217,9 @@ export function getContinueLearningData(progressState) {
   const course = getCourseById(activeCourseId);
   const syllabusProgress = getCourseSyllabusProgress(activeCourseId);
 
-  const courseData = state.courses[activeCourseId] || { completedEpisodes: [] };
-  const fallbackPercent = getCourseProgressPercentage(course, courseData.completedEpisodes);
-  const progressPercent =
-    syllabusProgress.total > 0 && syllabusProgress.completed > 0
-      ? syllabusProgress.percent
-      : fallbackPercent;
-
   return {
     course,
-    progressPercent,
+    progressPercent: syllabusProgress.percent,
     completedTopics: syllabusProgress.completed,
     totalTopics: syllabusProgress.total || 24,
     activeTrack: course.videoOptions?.[0]?.badge || "🎯 Best Overall Track"
@@ -242,4 +239,42 @@ export function resetAllProgress() {
     }
   });
   return DEFAULT_INITIAL_STATE;
+}
+
+const ENROLLED_STORAGE_KEY = "studyflix_enrolled_courses";
+
+export function getEnrolledCourseIds() {
+  try {
+    const raw = localStorage.getItem(ENROLLED_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const validIds = new Set(COURSES.map((c) => c.id));
+    return parsed.filter((id) => typeof id === "string" && validIds.has(id));
+  } catch {
+    return [];
+  }
+}
+
+export function enrollCourse(courseId) {
+  const current = getEnrolledCourseIds();
+  if (current.includes(courseId)) return current;
+  const updated = [courseId, ...current];
+  try {
+    localStorage.setItem(ENROLLED_STORAGE_KEY, JSON.stringify(updated));
+  } catch {
+    /* ignore storage errors */
+  }
+  return updated;
+}
+
+export function unenrollCourse(courseId) {
+  const current = getEnrolledCourseIds();
+  const updated = current.filter((id) => id !== courseId);
+  try {
+    localStorage.setItem(ENROLLED_STORAGE_KEY, JSON.stringify(updated));
+  } catch {
+    /* ignore storage errors */
+  }
+  return updated;
 }

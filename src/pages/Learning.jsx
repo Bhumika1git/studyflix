@@ -2,12 +2,14 @@ import { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import ContinueLearningCard from "../components/ContinueLearningCard";
 import CourseCard from "../components/CourseCard";
+import StudyTools from "../components/StudyTools";
 import AIQuizGenerator from "../components/AIQuizGenerator";
 import LearningResources from "../components/LearningResources";
 import { COURSES, ALL_CATEGORIES } from "../data/coursesData";
 import {
   loadProgress,
   getContinueLearningData,
+  getActualCourseProgress,
   getCourseSyllabusProgress
 } from "../utils/progressStorage";
 import "../components/AIQuizGenerator.css";
@@ -104,23 +106,17 @@ export default function Learning() {
 
           {/* Dynamic Course Grid */}
           <div className="sf-courses-grid">
-            {filteredCourses.map((course) => {
-              const syllabusProg = getCourseSyllabusProgress(course.id);
-              const fallbackProg =
-                progressState.courses?.[course.id]?.progressPercent || 0;
-              const progressPercent =
-                syllabusProg.completed > 0 ? syllabusProg.percent : fallbackProg;
-
-              return (
-                <CourseCard
-                  key={course.id}
-                  course={course}
-                  progressPercent={progressPercent}
-                />
-              );
-            })}
+            {filteredCourses.map((course) => (
+              <CourseCard
+                key={course.id}
+                course={course}
+                progressPercent={getActualCourseProgress(course.id)}
+              />
+            ))}
           </div>
         </section>
+
+        <StudyTools />
 
         <AIQuizGenerator />
         <LearningResources canManage={canManageResources} />

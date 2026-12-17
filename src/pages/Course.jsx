@@ -1,7 +1,10 @@
 import { useState, useMemo } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import CourseCard from "../components/CourseCard";
 import SyllabusChecklist from "../components/SyllabusChecklist";
+import AIQuizGenerator from "../components/AIQuizGenerator";
+import "../components/AIQuizGenerator.css";
 import {
   COURSES,
   getCourseById,
@@ -10,13 +13,122 @@ import {
   getCourseTimestamps,
   getCourseTimestampCategories
 } from "../data/coursesData";
+import {
+  enrollCourse,
+  getActualCourseProgress,
+  getEnrolledCourseIds,
+  unenrollCourse
+} from "../utils/progressStorage";
 import "../styles/learning.css";
 
 export default function Course() {
   const { courseId: paramCourseId } = useParams();
-  const course = getCourseById(paramCourseId || "java-programming");
 
+  if (!paramCourseId) {
+    return <CourseCatalog />;
+  }
+
+  const course = getCourseById(paramCourseId);
   return <CoursePage key={course.id} course={course} />;
+}
+
+function CourseCatalog() {
+  const [enrolledIds, setEnrolledIds] = useState(() => getEnrolledCourseIds());
+
+  const enrolledSet = useMemo(() => new Set(enrolledIds), [enrolledIds]);
+  const enrolledCourses = useMemo(
+    () =>
+      enrolledIds
+        .map((id) => COURSES.find((c) => c.id === id))
+        .filter(Boolean),
+    [enrolledIds]
+  );
+  const exploreCourses = useMemo(
+    () => COURSES.filter((course) => !enrolledSet.has(course.id)),
+    [enrolledSet]
+  );
+
+  const getProgressPercent = (courseId) => getActualCourseProgress(courseId);
+
+  const handleEnroll = (courseId) => {
+    setEnrolledIds(enrollCourse(courseId));
+  };
+
+  const handleUnenroll = (courseId) => {
+    setEnrolledIds(unenrollCourse(courseId));
+  };
+
+  return (
+    <div className="studyflix-page">
+      <Navbar />
+
+      <main className="sf-content">
+        <header className="sf-page-header">
+          <div className="sf-page-badge">
+            <span className="sf-pulse-dot"></span>
+            StudyFlix Course Catalog
+          </div>
+          <h1 className="sf-page-title">Courses</h1>
+          <p className="sf-page-subtitle">
+            Enroll in courses to pin them to My Courses, or explore more subjects below to start learning.
+          </p>
+        </header>
+
+        <section className="sf-catalog-section" aria-label="My Courses">
+          <div className="sf-section-header-wrap">
+            <h2 className="sf-section-title">
+              My Courses ({enrolledCourses.length})
+            </h2>
+          </div>
+
+          {enrolledCourses.length > 0 ? (
+            <div className="sf-courses-grid">
+              {enrolledCourses.map((course) => (
+                <CourseCard
+                  key={course.id}
+                  course={course}
+                  progressPercent={getProgressPercent(course.id)}
+                  onUnenroll={handleUnenroll}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="sf-enrolled-empty">
+              <p>
+                You haven&apos;t enrolled in any courses yet. Pick a course from{" "}
+                <strong>Explore More Courses</strong> below to add it here.
+              </p>
+            </div>
+          )}
+        </section>
+
+        <section className="sf-catalog-section" aria-label="Explore More Courses">
+          <div className="sf-section-header-wrap">
+            <h2 className="sf-section-title">
+              Explore More Courses ({exploreCourses.length})
+            </h2>
+          </div>
+
+          {exploreCourses.length > 0 ? (
+            <div className="sf-courses-grid">
+              {exploreCourses.map((course) => (
+                <CourseCard
+                  key={course.id}
+                  course={course}
+                  progressPercent={getProgressPercent(course.id)}
+                  onEnroll={handleEnroll}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="sf-enrolled-empty">
+              <p>You&apos;re enrolled in all available courses!</p>
+            </div>
+          )}
+        </section>
+      </main>
+    </div>
+  );
 }
 
 function CoursePage({ course }) {
@@ -44,6 +156,15 @@ function CoursePage({ course }) {
   // Search & category filters for timestamps
   const [timestampSearch, setTimestampSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
+
+  // Topic suggestions for the in-course Gemini quiz generator
+  const courseQuizSuggestions = useMemo(() => {
+    const moduleTitles = (course.modules || [])
+      .map((m) => m.title)
+      .filter(Boolean)
+      .slice(0, 6);
+    return [course.title, ...moduleTitles];
+  }, [course]);
 
   // Handle switching courses via selector
   const handleCourseSwitch = (newId) => {
@@ -439,6 +560,15 @@ function CoursePage({ course }) {
 
         {/* Right Column: Full Course Syllabus Checklist */}
         <SyllabusChecklist key={course.id} courseId={course.id} />
+      </div>
+
+      {/* In-Course Gemini AI Quiz Practice */}
+      <div className="sf-course-quiz-wrap">
+        <AIQuizGenerator
+          key={`quiz-${course.id}`}
+          defaultTopic={course.title}
+          topicSuggestions={courseQuizSuggestions}
+        />
       </div>
     </div>
   );

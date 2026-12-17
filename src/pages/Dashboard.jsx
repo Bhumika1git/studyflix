@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { COURSES } from "../data/coursesData";
 import {
-  getCourseProgressPercentage,
   getCourseSyllabusProgress,
   loadProgress
 } from "../utils/progressStorage";
@@ -39,28 +38,22 @@ const modules = [
 function Dashboard() {
   const progressState = loadProgress();
   const courseProgress = COURSES.map((course) => {
-    const savedProgress = progressState.courses?.[course.id] || {};
-    const completedIds = new Set(
-      Array.isArray(savedProgress.completedEpisodes)
-        ? savedProgress.completedEpisodes
-        : []
-    );
     const courseModules = course.modules || course.episodes || [];
-    const completedModules = courseModules.filter((module) =>
-      completedIds.has(module.id)
-    ).length;
+    let checkedMap = {};
+    try {
+      const raw = localStorage.getItem(`studyflix_syllabus_${course.id}`);
+      checkedMap = raw ? JSON.parse(raw) : {};
+    } catch {
+      checkedMap = {};
+    }
+    const completedModules = courseModules.filter((module) => {
+      const topics = module.topics || [];
+      return (
+        topics.length > 0 &&
+        topics.every((topic) => Boolean(checkedMap[`${module.id}-${topic}`]))
+      );
+    }).length;
     const syllabusProgress = getCourseSyllabusProgress(course.id);
-    const moduleProgress = getCourseProgressPercentage(
-      course,
-      Array.from(completedIds)
-    );
-    const savedPercent = Number.isFinite(savedProgress.progressPercent)
-      ? savedProgress.progressPercent
-      : 0;
-    const progressPercent =
-      syllabusProgress.completed > 0
-        ? syllabusProgress.percent
-        : Math.max(savedPercent, moduleProgress);
 
     return {
       course,
@@ -68,7 +61,7 @@ function Dashboard() {
       totalModules: courseModules.length,
       completedTopics: syllabusProgress.completed,
       totalTopics: syllabusProgress.total,
-      progressPercent
+      progressPercent: syllabusProgress.percent
     };
   });
   const continuingCourses = courseProgress

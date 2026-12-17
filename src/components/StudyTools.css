@@ -1,0 +1,317 @@
+.sf-tools-section {
+  margin-top: 48px;
+}
+
+.sf-tools-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sf-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sf-tool-card {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+  border-radius: var(--sf-radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.sf-tool-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sf-tool-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.sf-tool-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.sf-tool-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: var(--sf-radius-full);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* Focus Timer */
+.sf-timer-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sf-timer-preset-btn {
+  padding: 6px 10px;
+  border-radius: var(--sf-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sf-timer-preset-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+}
+
+.sf-custom-timer-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sf-custom-timer-form input {
+  width: 72px;
+  padding: 6px 10px;
+  border-radius: var(--sf-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-family: var(--font-mono);
+}
+
+.sf-custom-timer-form span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.sf-timer-display {
+  font-family: var(--font-mono);
+  font-size: clamp(36px, 4vw, 46px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
+.sf-timer-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.sf-tool-btn-primary,
+.sf-tool-btn-secondary {
+  padding: 9px 14px;
+  border-radius: var(--sf-radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.sf-tool-btn-primary {
+  flex: 1;
+  border: none;
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.sf-tool-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sf-tool-btn-secondary {
+  border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+  background: transparent;
+  color: var(--text);
+}
+
+.sf-tool-btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Weekly Checklist */
+.sf-checklist-form {
+  display: flex;
+  gap: 8px;
+}
+
+.sf-checklist-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: var(--sf-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+
+.sf-checklist-form input:focus {
+  border-color: var(--accent);
+}
+
+.sf-checklist-form .sf-tool-btn-primary {
+  flex: 0 0 auto;
+}
+
+.sf-checklist-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 190px;
+  overflow-y: auto;
+}
+
+.sf-checklist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--sf-radius-sm);
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.sf-checklist-item label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+  min-width: 0;
+  flex: 1;
+}
+
+.sf-checklist-item.done label span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.sf-checklist-delete {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.sf-checklist-delete:hover {
+  color: var(--accent);
+}
+
+.sf-checklist-empty {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 8px 0;
+}
+
+.sf-tool-link-btn {
+  align-self: flex-start;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Notepad */
+.sf-notepad-select {
+  max-width: 170px;
+  padding: 6px 10px;
+  border-radius: var(--sf-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sf-notepad-textarea {
+  width: 100%;
+  min-height: 150px;
+  flex: 1;
+  resize: vertical;
+  padding: 12px;
+  border-radius: var(--sf-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.55;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.sf-notepad-textarea:focus {
+  border-color: var(--accent);
+}
+
+.sf-notepad-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sf-notepad-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.sf-notepad-actions {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 1024px) {
+  .sf-tools-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sf-tool-card-notepad {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .sf-tools-grid {
+    grid-template-columns: 1fr;
+  }
+}

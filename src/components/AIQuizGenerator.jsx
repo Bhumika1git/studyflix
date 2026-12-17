@@ -10,11 +10,11 @@ const SUBJECT_SUGGESTIONS = [
   "Computer Networks"
 ];
 
-const INITIAL_STATE = {
-  topic: "",
+const getInitialState = (defaultTopic = "") => ({
+  topic: defaultTopic,
   difficulty: "beginner",
   questionCount: 5
-};
+});
 
 function isValidQuiz(data) {
   return (
@@ -35,8 +35,11 @@ function isValidQuiz(data) {
   );
 }
 
-export default function AIQuizGenerator() {
-  const [form, setForm] = useState(INITIAL_STATE);
+export default function AIQuizGenerator({
+  defaultTopic = "",
+  topicSuggestions = SUBJECT_SUGGESTIONS
+} = {}) {
+  const [form, setForm] = useState(() => getInitialState(defaultTopic));
   const [quiz, setQuiz] = useState(null);
   const [answers, setAnswers] = useState({});
   const [submitted, setSubmitted] = useState(false);
@@ -164,7 +167,7 @@ export default function AIQuizGenerator() {
             />
 
             <div className="sf-quiz-suggestions">
-              {SUBJECT_SUGGESTIONS.map((subject) => (
+              {topicSuggestions.map((subject) => (
                 <button
                   key={subject}
                   type="button"

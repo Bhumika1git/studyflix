@@ -2142,3 +2142,69 @@
     align-items: flex-start;
   }
 }
+
+/* Course Catalog / Enrollment Sections */
+.sf-catalog-section {
+  margin-bottom: 42px;
+}
+
+.sf-enrolled-empty {
+  padding: 24px;
+  border-radius: var(--sf-radius-md);
+  border: 1px dashed color-mix(in srgb, var(--text) 24%, transparent);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.sf-enrolled-empty p {
+  margin: 0;
+}
+
+.sf-course-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sf-btn-enroll {
+  cursor: pointer;
+  border: none;
+  font: inherit;
+}
+
+.sf-btn-unenroll {
+  padding: 8px 12px;
+  border-radius: var(--sf-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.sf-btn-unenroll:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sf-course-quiz-wrap {
+  padding: 0 32px 48px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+  .sf-course-quiz-wrap {
+    padding: 0 20px 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sf-course-quiz-wrap {
+    padding: 0 14px 32px;
+  }
+}
