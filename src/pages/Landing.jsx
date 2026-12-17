@@ -43,7 +43,7 @@ export default function Landing() {
           <a href="#features" className="landing-navbar-link">
             Features
           </a>
-          <Link to="/login" className="landing-navbar-link">
+          <Link to="/auth" className="landing-navbar-link">
             Log in
           </Link>
         </nav>

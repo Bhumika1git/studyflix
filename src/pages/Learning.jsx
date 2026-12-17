@@ -2,18 +2,28 @@ import { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import ContinueLearningCard from "../components/ContinueLearningCard";
 import CourseCard from "../components/CourseCard";
+import AIQuizGenerator from "../components/AIQuizGenerator";
+import LearningResources from "../components/LearningResources";
 import { COURSES, ALL_CATEGORIES } from "../data/coursesData";
 import {
   loadProgress,
   getContinueLearningData,
-  getCourseSyllabusProgress,
-  resetAllProgress
+  getCourseSyllabusProgress
 } from "../utils/progressStorage";
+import "../components/AIQuizGenerator.css";
 import "../styles/learning.css";
 
 export default function Learning() {
   const [progressState, setProgressState] = useState(loadProgress());
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [canManageResources] = useState(() => {
+    try {
+      const savedUser = JSON.parse(localStorage.getItem("studyflix_user") || "null");
+      return savedUser?.role === "Administrator";
+    } catch {
+      return false;
+    }
+  });
 
   // Reload progress on mount or whenever the window gains focus (e.g. returning from Course page)
   useEffect(() => {
@@ -37,13 +47,6 @@ export default function Learning() {
     const sp = getCourseSyllabusProgress(course.id);
     return acc + sp.completed;
   }, 0);
-
-  const handleResetDemo = () => {
-    if (window.confirm("Reset all progress back to demo starting state?")) {
-      const reset = resetAllProgress();
-      setProgressState(reset);
-    }
-  };
 
   return (
     <div className="studyflix-page">
@@ -119,19 +122,8 @@ export default function Learning() {
           </div>
         </section>
 
-        {/* Demo Helper Footer */}
-        <footer className="sf-demo-footer">
-          <div>
-            <strong>Evaluation Tip:</strong> Progress and syllabus checklists are synchronized in <code>localStorage</code>.
-          </div>
-          <button
-            className="sf-btn-reset-demo"
-            onClick={handleResetDemo}
-            title="Reset progress for live presentation"
-          >
-            Reset Demo Progress ↺
-          </button>
-        </footer>
+        <AIQuizGenerator />
+        <LearningResources canManage={canManageResources} />
       </main>
     </div>
   );
