@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { COURSES } from "../data/coursesData";
 import "./StudyTools.css";
 
 const FOCUS_PRESETS = [
@@ -17,7 +16,6 @@ const DEFAULT_WEEKLY_TASKS = [
 const FOCUS_STORAGE_KEY = "studyflix_focus_sessions";
 const CHECKLIST_STORAGE_KEY = "studyflix_weekly_checklist";
 const NOTEPAD_STORAGE_KEY = "studyflix_notepad_v1";
-const NOTEPAD_SUBJECTS_KEY = "studyflix_notepad_subjects_v1";
 
 function formatClock(totalSeconds) {
   const mins = Math.floor(totalSeconds / 60);
@@ -49,21 +47,15 @@ function loadChecklist() {
   }
 }
 
-function loadNotesMap() {
+function loadGeneralNote() {
   try {
     const raw = JSON.parse(localStorage.getItem(NOTEPAD_STORAGE_KEY) || "{}");
-    return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+      return typeof raw.General === "string" ? raw.General : "";
+    }
+    return "";
   } catch {
-    return {};
-  }
-}
-
-function loadCustomSubjects() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(NOTEPAD_SUBJECTS_KEY) || "[]");
-    return Array.isArray(raw) ? raw.filter((s) => typeof s === "string" && s.trim()) : [];
-  } catch {
-    return [];
+    return "";
   }
 }
 
@@ -207,53 +199,17 @@ export default function StudyTools() {
     ? Math.round((completedTasksCount / tasks.length) * 100)
     : 0;
 
-  // 3. Study Notepad State
-  const [noteSubject, setNoteSubject] = useState("General");
-  const [customSubjects, setCustomSubjects] = useState(() => loadCustomSubjects());
-  const [isAddingCustomSubject, setIsAddingCustomSubject] = useState(false);
-  const [customSubjectInput, setCustomSubjectInput] = useState("");
-  const [notesMap, setNotesMap] = useState(() => loadNotesMap());
-  const currentNote = notesMap[noteSubject] || "";
-
-  const allNoteSubjects = [
-    "General",
-    ...COURSES.map((c) => c.title),
-    ...customSubjects.filter(
-      (s) => s !== "General" && !COURSES.some((c) => c.title === s)
-    )
-  ];
-
-  const handleSelectNoteSubject = (value) => {
-    if (value === "__add_custom__") {
-      setIsAddingCustomSubject(true);
-      return;
-    }
-    setIsAddingCustomSubject(false);
-    setNoteSubject(value);
-  };
-
-  const handleAddCustomSubject = (e) => {
-    e.preventDefault();
-    const trimmed = customSubjectInput.trim();
-    if (!trimmed) return;
-    if (!allNoteSubjects.includes(trimmed)) {
-      const updated = [...customSubjects, trimmed];
-      setCustomSubjects(updated);
-      try {
-        localStorage.setItem(NOTEPAD_SUBJECTS_KEY, JSON.stringify(updated));
-      } catch {
-        /* ignore storage errors */
-      }
-    }
-    setNoteSubject(trimmed);
-    setCustomSubjectInput("");
-    setIsAddingCustomSubject(false);
-  };
+  // 3. Study Notepad State (simple general notepad)
+  const [currentNote, setCurrentNote] = useState(() => loadGeneralNote());
 
   const handleNoteChange = (value) => {
-    const updated = { ...notesMap, [noteSubject]: value };
-    setNotesMap(updated);
+    setCurrentNote(value);
     try {
+      const existing = JSON.parse(localStorage.getItem(NOTEPAD_STORAGE_KEY) || "{}");
+      const updated = {
+        ...(existing && typeof existing === "object" && !Array.isArray(existing) ? existing : {}),
+        General: value
+      };
       localStorage.setItem(NOTEPAD_STORAGE_KEY, JSON.stringify(updated));
     } catch {
       /* ignore storage errors */
@@ -266,7 +222,7 @@ export default function StudyTools() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `studyflix-${noteSubject.toLowerCase().replace(/\s+/g, "-")}-notes.txt`;
+    link.download = "studyflix-study-notes.txt";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -278,17 +234,10 @@ export default function StudyTools() {
     : 0;
 
   return (
-    <section className="sf-tools-section" aria-label="Study Workspace Tools">
-      <div className="sf-section-header-wrap">
-        <h2 className="sf-section-title">Study Workspace</h2>
-        <span className="sf-tools-subtitle">
-          Stay focused, track weekly goals, and keep quick notes.
-        </span>
-      </div>
-
-      <div className="sf-tools-grid">
-        {/* 1. Focus Timer */}
-        <article className="sf-tool-card">
+    <div className="sf-tools-stack" aria-label="Study Workspace Tools">
+      {/* 1. Focus Timer */}
+      <section id="focus-timer" className="sf-tool-section-block" aria-label="Focus Timer">
+        <article className="sf-tool-card sf-tool-card-wide">
           <div className="sf-tool-header">
             <div>
               <span className="sf-tool-kicker">Focus Timer</span>
@@ -379,20 +328,22 @@ export default function StudyTools() {
             </button>
           </div>
         </article>
+      </section>
 
-        {/* 2. Weekly Checklist Bar & Custom Inputs */}
-        <article className="sf-tool-card">
+      {/* 2. Checklist Bar & Custom Inputs */}
+      <section id="checklist" className="sf-tool-section-block" aria-label="Study Checklist">
+        <article className="sf-tool-card sf-tool-card-wide">
           <div className="sf-tool-header">
             <div>
-              <span className="sf-tool-kicker">Weekly Checklist</span>
-              <h3>This Week&apos;s Goals</h3>
+              <span className="sf-tool-kicker">Checklist</span>
+              <h3>Study Goals</h3>
             </div>
             <span className="sf-tool-badge">
               {completedTasksCount}/{tasks.length} done ({weeklyPercent}%)
             </span>
           </div>
 
-          <div className="sf-progress-track" aria-label={`Weekly progress ${weeklyPercent}%`}>
+          <div className="sf-progress-track" aria-label={`Checklist progress ${weeklyPercent}%`}>
             <div
               className="sf-progress-fill"
               style={{ width: `${weeklyPercent}%` }}
@@ -404,8 +355,8 @@ export default function StudyTools() {
               type="text"
               value={newTaskText}
               onChange={(e) => setNewTaskText(e.target.value)}
-              placeholder="Add a custom weekly goal..."
-              aria-label="Add a custom weekly goal"
+              placeholder="Add a custom goal..."
+              aria-label="Add a custom goal"
               maxLength={120}
             />
             <button type="submit" className="sf-tool-btn-primary">
@@ -455,58 +406,24 @@ export default function StudyTools() {
             </button>
           )}
         </article>
+      </section>
 
-        {/* 3. Study Notepad */}
-        <article className="sf-tool-card sf-tool-card-notepad">
+      {/* 3. Study Notepad */}
+      <section id="notepad" className="sf-tool-section-block" aria-label="Quick Study Notes">
+        <article className="sf-tool-card sf-tool-card-wide">
           <div className="sf-tool-header">
             <div>
               <span className="sf-tool-kicker">Notepad</span>
               <h3>Quick Study Notes</h3>
             </div>
-            <select
-              className="sf-notepad-select"
-              value={isAddingCustomSubject ? "__add_custom__" : noteSubject}
-              onChange={(e) => handleSelectNoteSubject(e.target.value)}
-              aria-label="Select subject for notes"
-            >
-              {allNoteSubjects.map((subject) => (
-                <option key={subject} value={subject}>
-                  {subject}
-                </option>
-              ))}
-              <option value="__add_custom__">+ Add Custom Topic...</option>
-            </select>
           </div>
-
-          {isAddingCustomSubject && (
-            <form className="sf-checklist-form" onSubmit={handleAddCustomSubject}>
-              <input
-                type="text"
-                value={customSubjectInput}
-                onChange={(e) => setCustomSubjectInput(e.target.value)}
-                placeholder="Enter custom topic name..."
-                aria-label="Custom notepad topic name"
-                maxLength={60}
-              />
-              <button type="submit" className="sf-tool-btn-primary">
-                Add
-              </button>
-              <button
-                type="button"
-                className="sf-tool-btn-secondary"
-                onClick={() => setIsAddingCustomSubject(false)}
-              >
-                Cancel
-              </button>
-            </form>
-          )}
 
           <textarea
             className="sf-notepad-textarea"
             value={currentNote}
             onChange={(e) => handleNoteChange(e.target.value)}
-            placeholder={`Write your ${noteSubject} notes here... (auto-saved)`}
-            aria-label={`${noteSubject} study notes`}
+            placeholder="Write your study notes here... (auto-saved)"
+            aria-label="Quick study notes"
           />
 
           <div className="sf-notepad-footer">
@@ -533,7 +450,7 @@ export default function StudyTools() {
             </div>
           </div>
         </article>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

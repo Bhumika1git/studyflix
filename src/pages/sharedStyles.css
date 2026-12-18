@@ -143,6 +143,12 @@
 .form-row {
   display: flex;
   gap: 12px;
+  align-items: flex-end;
+}
+
+.form-row > * {
+  flex: 1;
+  min-width: 0;
 }
 
 .form-row-small-gap {
@@ -174,7 +180,7 @@
 }
 
 .signup-dob-label {
-  display: none;
+  display: block;
   font-size: 12px;
   font-weight: 600;
   color: var(--muted);

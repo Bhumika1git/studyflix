@@ -1,0 +1,118 @@
+.sf-calendar-section {
+  margin-top: 64px;
+}
+
+.sf-calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 28px;
+}
+
+.sf-calendar-card,
+.sf-calendar-reminders-card {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+  border-radius: var(--sf-radius-lg);
+  padding: 20px;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sf-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sf-calendar-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.sf-calendar-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--sf-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sf-calendar-nav-btn:hover {
+  border-color: var(--accent);
+}
+
+.sf-calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sf-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sf-calendar-empty {
+  min-height: 38px;
+}
+
+.sf-calendar-day {
+  position: relative;
+  min-height: 38px;
+  border-radius: var(--sf-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 2px;
+}
+
+.sf-calendar-day.today {
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.sf-calendar-day.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.sf-calendar-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 2px;
+}
+
+.sf-calendar-day.selected .sf-calendar-dot {
+  background: var(--bg);
+}
+
+@media (max-width: 860px) {
+  .sf-calendar-layout {
+    grid-template-columns: 1fr;
+  }
+}

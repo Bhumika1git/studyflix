@@ -1,5 +1,20 @@
+.sf-tools-stack {
+  margin-top: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.sf-tool-section-block {
+  scroll-margin-top: 90px;
+}
+
+.sf-tool-card-wide {
+  padding: 28px;
+}
+
 .sf-tools-section {
-  margin-top: 48px;
+  margin-top: 64px;
 }
 
 .sf-tools-subtitle {
@@ -10,7 +25,7 @@
 .sf-tools-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 28px;
 }
 
 .sf-tool-card {
@@ -107,12 +122,12 @@
 
 .sf-timer-display {
   font-family: var(--font-mono);
-  font-size: clamp(36px, 4vw, 46px);
+  font-size: clamp(52px, 7vw, 76px);
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--text);
   text-align: center;
-  padding: 8px 0 4px;
+  padding: 12px 0 6px;
 }
 
 .sf-timer-controls {

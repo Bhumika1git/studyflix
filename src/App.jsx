@@ -46,8 +46,18 @@ function ScrollToTop() {
   const { pathname, search, hash } = useLocation();
 
   useEffect(() => {
-    if (hash) return;
+    if (hash) {
+      const targetId = hash.slice(1);
+      const timer = window.setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 80);
+      return () => window.clearTimeout(timer);
+    }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    return undefined;
   }, [pathname, search, hash]);
 
   return null;
@@ -72,6 +82,7 @@ function App() {
           <Route path="/course/:courseId" element={<Course />} />
           <Route path="/learning" element={<Learning />} />
           <Route path="/notes" element={<NotesViewer />} />
+          <Route path="/resources" element={<Progress />} />
           <Route path="/progress" element={<Progress />} />
           <Route path="/teammatch" element={<TeamMatch />} />
           <Route path="/admin" element={<Admin />} />

@@ -278,3 +278,40 @@ export function unenrollCourse(courseId) {
   }
   return updated;
 }
+
+const TRACK_PREF_KEY = "studyflix_course_tracks_v1";
+
+export function getCourseTrackPreference(courseId) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(TRACK_PREF_KEY) || "{}");
+    return raw && typeof raw === "object" ? raw[courseId] || null : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setCourseTrackPreference(courseId, optionId) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(TRACK_PREF_KEY) || "{}");
+    const next = {
+      ...(raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {}),
+      [courseId]: optionId
+    };
+    localStorage.setItem(TRACK_PREF_KEY, JSON.stringify(next));
+  } catch {
+    /* ignore storage errors */
+  }
+}
+
+export function clearCourseProgress(courseId) {
+  try {
+    localStorage.removeItem(`studyflix_syllabus_${courseId}`);
+  } catch {
+    /* ignore storage errors */
+  }
+  const state = loadProgress();
+  if (state.courses && state.courses[courseId]) {
+    state.courses[courseId] = { completedEpisodes: [], progressPercent: 0 };
+    saveProgress(state);
+  }
+}

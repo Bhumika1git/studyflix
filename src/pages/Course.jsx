@@ -1,10 +1,11 @@
-import { useState, useMemo } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { lazy, Suspense, useState, useMemo } from "react";
+import { useParams, Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import CourseCard from "../components/CourseCard";
 import SyllabusChecklist from "../components/SyllabusChecklist";
-import AIQuizGenerator from "../components/AIQuizGenerator";
 import "../components/AIQuizGenerator.css";
+
+const AIQuizGenerator = lazy(() => import("../components/AIQuizGenerator"));
 import {
   COURSES,
   getCourseById,
@@ -14,9 +15,12 @@ import {
   getCourseTimestampCategories
 } from "../data/coursesData";
 import {
+  clearCourseProgress,
   enrollCourse,
   getActualCourseProgress,
+  getCourseTrackPreference,
   getEnrolledCourseIds,
+  setCourseTrackPreference,
   unenrollCourse
 } from "../utils/progressStorage";
 import "../styles/learning.css";
@@ -34,6 +38,9 @@ export default function Course() {
 
 function CourseCatalog() {
   const [enrolledIds, setEnrolledIds] = useState(() => getEnrolledCourseIds());
+  const [enrollModalCourse, setEnrollModalCourse] = useState(null);
+  const [modalTrackId, setModalTrackId] = useState("");
+  const [modalRestartChoice, setModalRestartChoice] = useState("continue");
 
   const enrolledSet = useMemo(() => new Set(enrolledIds), [enrolledIds]);
   const enrolledCourses = useMemo(
@@ -50,13 +57,46 @@ function CourseCatalog() {
 
   const getProgressPercent = (courseId) => getActualCourseProgress(courseId);
 
-  const handleEnroll = (courseId) => {
-    setEnrolledIds(enrollCourse(courseId));
+  const overallEnrolledProgress = useMemo(() => {
+    if (!enrolledCourses.length) return 0;
+    const sum = enrolledCourses.reduce(
+      (acc, c) => acc + getActualCourseProgress(c.id),
+      0
+    );
+    return Math.round(sum / enrolledCourses.length);
+  }, [enrolledCourses]);
+
+  const handleOpenEnrollModal = (courseId) => {
+    const targetCourse = COURSES.find((c) => c.id === courseId);
+    if (!targetCourse) return;
+    const options = getCourseVideoOptions(courseId);
+    const savedTrack = getCourseTrackPreference(courseId);
+    setModalTrackId(savedTrack || options[0]?.id || "");
+    setModalRestartChoice("continue");
+    setEnrollModalCourse(targetCourse);
+  };
+
+  const handleConfirmEnroll = () => {
+    if (!enrollModalCourse) return;
+    const prevProg = getActualCourseProgress(enrollModalCourse.id);
+    if (prevProg > 0 && modalRestartChoice === "restart") {
+      clearCourseProgress(enrollModalCourse.id);
+    }
+    if (modalTrackId) {
+      setCourseTrackPreference(enrollModalCourse.id, modalTrackId);
+    }
+    setEnrolledIds(enrollCourse(enrollModalCourse.id));
+    setEnrollModalCourse(null);
   };
 
   const handleUnenroll = (courseId) => {
     setEnrolledIds(unenrollCourse(courseId));
   };
+
+  const pieRadius = 46;
+  const pieCircumference = 2 * Math.PI * pieRadius;
+  const pieDashOffset =
+    pieCircumference - (overallEnrolledProgress / 100) * pieCircumference;
 
   return (
     <div className="studyflix-page">
@@ -70,9 +110,55 @@ function CourseCatalog() {
           </div>
           <h1 className="sf-page-title">Courses</h1>
           <p className="sf-page-subtitle">
-            Enroll in courses to pin them to My Courses, or explore more subjects below to start learning.
+            Enroll in courses to pin them to My Courses, choose your learning track, and track joint progress.
           </p>
         </header>
+
+        {/* Joint Courses Progress Pie Chart & Individual Breakdown */}
+        {enrolledCourses.length > 0 && (
+          <section className="sf-joint-progress-card" aria-label="Joint Courses Progress">
+            <div className="sf-joint-pie-wrap">
+              <svg className="sf-joint-pie-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <circle
+                  className="sf-joint-pie-track"
+                  cx="60"
+                  cy="60"
+                  r={pieRadius}
+                />
+                <circle
+                  className="sf-joint-pie-fill"
+                  cx="60"
+                  cy="60"
+                  r={pieRadius}
+                  strokeDasharray={pieCircumference}
+                  strokeDashoffset={pieDashOffset}
+                />
+              </svg>
+              <div className="sf-joint-pie-center">
+                <strong>{overallEnrolledProgress}%</strong>
+                <span>Overall</span>
+              </div>
+            </div>
+
+            <div className="sf-joint-bars-list">
+              <h3>Joint Courses Progress</h3>
+              {enrolledCourses.map((c) => {
+                const pct = getProgressPercent(c.id);
+                return (
+                  <div key={c.id} className="sf-joint-bar-row">
+                    <div className="sf-joint-bar-meta">
+                      <span>{c.title}</span>
+                      <strong>{pct}%</strong>
+                    </div>
+                    <div className="sf-progress-track">
+                      <div className="sf-progress-fill" style={{ width: `${pct}%` }} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         <section className="sf-catalog-section" aria-label="My Courses">
           <div className="sf-section-header-wrap">
@@ -96,7 +182,7 @@ function CourseCatalog() {
             <div className="sf-enrolled-empty">
               <p>
                 You haven&apos;t enrolled in any courses yet. Pick a course from{" "}
-                <strong>Explore More Courses</strong> below to add it here.
+                <strong>Explore More Courses</strong> below to enroll.
               </p>
             </div>
           )}
@@ -116,7 +202,7 @@ function CourseCatalog() {
                   key={course.id}
                   course={course}
                   progressPercent={getProgressPercent(course.id)}
-                  onEnroll={handleEnroll}
+                  onEnroll={handleOpenEnrollModal}
                 />
               ))}
             </div>
@@ -127,18 +213,107 @@ function CourseCatalog() {
           )}
         </section>
       </main>
+
+      {/* Enrollment Modal: Choose Track & Continue/Restart if previous progress exists */}
+      {enrollModalCourse && (
+        <div
+          className="sf-modal-backdrop"
+          onClick={() => setEnrollModalCourse(null)}
+        >
+          <div
+            className="sf-modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="enroll-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 id="enroll-modal-title">Enroll in {enrollModalCourse.title}</h3>
+            <p className="sf-modal-subtitle">
+              Choose the learning track you want to study:
+            </p>
+
+            <div className="sf-modal-track-list">
+              {getCourseVideoOptions(enrollModalCourse.id).map((opt) => (
+                <label
+                  key={opt.id}
+                  className={`sf-modal-track-option ${modalTrackId === opt.id ? "selected" : ""}`}
+                >
+                  <input
+                    type="radio"
+                    name="enroll-track"
+                    value={opt.id}
+                    checked={modalTrackId === opt.id}
+                    onChange={() => setModalTrackId(opt.id)}
+                  />
+                  <div>
+                    <strong>{opt.badge}</strong>
+                    <span>{opt.title} • {opt.duration}</span>
+                  </div>
+                </label>
+              ))}
+            </div>
+
+            {getActualCourseProgress(enrollModalCourse.id) > 0 && (
+              <div className="sf-modal-resume-box">
+                <p>
+                  You already have{" "}
+                  <strong>{getActualCourseProgress(enrollModalCourse.id)}%</strong>{" "}
+                  progress in this course. Would you like to continue or start again?
+                </p>
+                <div className="sf-modal-resume-choices">
+                  <label>
+                    <input
+                      type="radio"
+                      name="resume-choice"
+                      checked={modalRestartChoice === "continue"}
+                      onChange={() => setModalRestartChoice("continue")}
+                    />
+                    Continue from {getActualCourseProgress(enrollModalCourse.id)}%
+                  </label>
+                  <label>
+                    <input
+                      type="radio"
+                      name="resume-choice"
+                      checked={modalRestartChoice === "restart"}
+                      onChange={() => setModalRestartChoice("restart")}
+                    />
+                    Start Again (reset to 0%)
+                  </label>
+                </div>
+              </div>
+            )}
+
+            <div className="sf-modal-actions">
+              <button
+                type="button"
+                className="sf-btn-unenroll"
+                onClick={() => setEnrollModalCourse(null)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="sf-btn-view-course sf-btn-enroll"
+                onClick={handleConfirmEnroll}
+              >
+                Confirm Enrollment
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
 
 function CoursePage({ course }) {
-  const navigate = useNavigate();
-
   // Available 3 video options for this course
   const videoOptions = useMemo(() => getCourseVideoOptions(course.id), [course.id]);
 
-  // Selected video option (defaults to first option: Best Overall)
-  const [selectedOptionId, setSelectedOptionId] = useState(videoOptions[0]?.id || null);
+  // Selected video option (defaults to saved enrollment preference or first option)
+  const [selectedOptionId, setSelectedOptionId] = useState(
+    () => getCourseTrackPreference(course.id) || videoOptions[0]?.id || null
+  );
 
   // Derive active video object
   const activeVideo = useMemo(
@@ -146,8 +321,31 @@ function CoursePage({ course }) {
     [course, selectedOptionId, videoOptions]
   );
 
-  // Cued start time for the YouTube player
+  // Cued start time, autoplay-on-seek, and click-to-load facade for fast course open
   const [activeStartSecond, setActiveStartSecond] = useState(0);
+  const [autoplayOnSeek, setAutoplayOnSeek] = useState(false);
+  const [seekNonce, setSeekNonce] = useState(0);
+  const [isPlayerLoaded, setIsPlayerLoaded] = useState(false);
+
+  // Per-video user rating (1-5 stars) persisted in localStorage
+  const [videoRatings, setVideoRatings] = useState(() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem("studyflix_video_ratings_v1") || "{}");
+      return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    } catch {
+      return {};
+    }
+  });
+
+  // Per-course notepad persisted in localStorage
+  const [courseNotes, setCourseNotes] = useState(() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem("studyflix_course_notes_v1") || "{}");
+      return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    } catch {
+      return {};
+    }
+  });
 
   // Interactive Timestamps & Categories for active course
   const timestamps = useMemo(() => getCourseTimestamps(course.id), [course.id]);
@@ -166,25 +364,62 @@ function CoursePage({ course }) {
     return [course.title, ...moduleTitles];
   }, [course]);
 
-  // Handle switching courses via selector
-  const handleCourseSwitch = (newId) => {
-    navigate(`/course/${newId}`);
-  };
-
-  // Switch curated video option
+  // Switch curated video option (does not auto-play until user clicks play or a timestamp)
   const handleSelectVideoOption = (optionId) => {
     setSelectedOptionId(optionId);
+    setCourseTrackPreference(course.id, optionId);
     setActiveStartSecond(0);
+    setAutoplayOnSeek(false);
+    setIsPlayerLoaded(false);
   };
 
-  // Jump YouTube player to specific timestamp second
+  // Jump YouTube player to specific timestamp second and start playing automatically
   const handleJumpToTimestamp = (sec) => {
     setActiveStartSecond(sec);
+    setAutoplayOnSeek(true);
+    setIsPlayerLoaded(true);
+    setSeekNonce((n) => n + 1);
   };
 
-  // Reset to beginning (00:00:00)
-  const handleResetToBeginning = () => {
-    setActiveStartSecond(0);
+  const currentVideoRating = activeVideo?.id ? videoRatings[activeVideo.id] || 0 : 0;
+
+  const handleRateVideo = (rating) => {
+    if (!activeVideo?.id) return;
+    const updated = { ...videoRatings, [activeVideo.id]: rating };
+    setVideoRatings(updated);
+    try {
+      localStorage.setItem("studyflix_video_ratings_v1", JSON.stringify(updated));
+    } catch {
+      /* ignore storage errors */
+    }
+  };
+
+  const currentCourseNote = courseNotes[course.id] || "";
+  const courseNoteWords = currentCourseNote.trim()
+    ? currentCourseNote.trim().split(/\s+/).length
+    : 0;
+
+  const handleCourseNoteChange = (value) => {
+    const updated = { ...courseNotes, [course.id]: value };
+    setCourseNotes(updated);
+    try {
+      localStorage.setItem("studyflix_course_notes_v1", JSON.stringify(updated));
+    } catch {
+      /* ignore storage errors */
+    }
+  };
+
+  const handleExportCourseNotes = () => {
+    if (!currentCourseNote.trim()) return;
+    const blob = new Blob([currentCourseNote], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${course.id}-notes.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   // Filter timestamps based on search query and category pill
@@ -208,7 +443,7 @@ function CoursePage({ course }) {
       {/* Course Banner / Summary Header */}
       <header className="sf-course-banner">
         <div className="sf-course-banner-top">
-          <Link to="/learning" className="sf-back-link">
+          <Link to="/course" className="sf-back-link">
             <svg
               width="16"
               height="16"
@@ -223,23 +458,6 @@ function CoursePage({ course }) {
             </svg>
             <span>Back to All Courses</span>
           </Link>
-
-          {/* Quick Course Switcher Dropdown */}
-          <div className="sf-course-switcher">
-            <label htmlFor="course-select">Select Subject:</label>
-            <select
-              id="course-select"
-              className="sf-course-select"
-              value={course.id}
-              onChange={(e) => handleCourseSwitch(e.target.value)}
-            >
-              {COURSES.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.title} ({c.category})
-                </option>
-              ))}
-            </select>
-          </div>
         </div>
 
         <div className="sf-course-banner-main">
@@ -266,46 +484,70 @@ function CoursePage({ course }) {
         </div>
       </header>
 
-      {/* Main Course Layout: Player & Options (Left) & Syllabus Checklist (Right) */}
-      <div className="sf-course-layout">
-        {/* Left Column: Interactive Video Player, Chapters, and 3 Curated Option Cards */}
-        <section className="sf-player-container" aria-label="Interactive Video Learning Experience">
-          {/* Quick 1-Click Track Preference Pills Above Video */}
-          <div className="sf-track-pills-bar">
-            <span className="sf-track-pills-label">Learning Track:</span>
-            <div className="sf-track-pills-group">
-              {videoOptions.map((opt) => {
-                const isActive = activeVideo?.id === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    className={`sf-track-pill-btn ${isActive ? "active" : ""}`}
-                    onClick={() => handleSelectVideoOption(opt.id)}
-                    title={`Switch to ${opt.label}`}
-                  >
-                    <span>{opt.badge}</span>
-                  </button>
-                );
-              })}
-            </div>
+      {/* Main Course Layout: Learning Track Sidebar (Left) | Player + Notes + Info (Center) | Syllabus (Right) */}
+      <div className="sf-course-layout sf-course-layout-3col">
+        {/* Learning Track Sidebar */}
+        <aside className="sf-track-sidebar" aria-label="Learning Track Sidebar">
+          <h3 className="sf-track-sidebar-title">Learning Track</h3>
+          <div className="sf-track-sidebar-list">
+            {videoOptions.map((opt) => {
+              const isActive = activeVideo?.id === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`sf-track-sidebar-btn ${isActive ? "active" : ""}`}
+                  onClick={() => handleSelectVideoOption(opt.id)}
+                >
+                  <span className="sf-track-sidebar-badge">{opt.badge}</span>
+                  <span className="sf-track-sidebar-meta">
+                    {opt.channel} • {opt.duration}
+                  </span>
+                </button>
+              );
+            })}
           </div>
+        </aside>
 
-          {/* Responsive YouTube Embed Viewport */}
+        {/* Center Column: Interactive Video Player, Notepad Immediately Below, Video Info, Chapters */}
+        <section className="sf-player-container" aria-label="Interactive Video Learning Experience">
+          {/* Responsive YouTube Embed Viewport (Click-to-load thumbnail facade for fast initial load) */}
           <div className="sf-video-viewport sf-youtube-viewport">
             {activeVideo?.youtubeId ? (
-              <iframe
-                key={`${activeVideo.youtubeId}-${activeStartSecond}`}
-                width="100%"
-                height="100%"
-                src={`https://www.youtube.com/embed/${activeVideo.youtubeId}?enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}&rel=0&playsinline=1&start=${activeStartSecond}&autoplay=0`}
-                title={activeVideo.title}
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                className="sf-youtube-iframe"
-              ></iframe>
+              isPlayerLoaded ? (
+                <iframe
+                  key={`${activeVideo.youtubeId}-${activeStartSecond}-${seekNonce}`}
+                  width="100%"
+                  height="100%"
+                  src={`https://www.youtube.com/embed/${activeVideo.youtubeId}?enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}&rel=0&playsinline=1&start=${activeStartSecond}&autoplay=${autoplayOnSeek ? 1 : 0}`}
+                  title={activeVideo.title}
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  className="sf-youtube-iframe"
+                ></iframe>
+              ) : (
+                <button
+                  type="button"
+                  className="sf-youtube-facade"
+                  onClick={() => {
+                    setAutoplayOnSeek(true);
+                    setIsPlayerLoaded(true);
+                  }}
+                  aria-label={`Play ${activeVideo.title}`}
+                >
+                  <img
+                    src={`https://i.ytimg.com/vi/${activeVideo.youtubeId}/hqdefault.jpg`}
+                    alt={activeVideo.title}
+                    loading="lazy"
+                    className="sf-youtube-facade-img"
+                  />
+                  <span className="sf-youtube-play-btn" aria-hidden="true">
+                    ▶
+                  </span>
+                </button>
+              )
             ) : (
               <div className="sf-video-screen-content">
                 <div className="sf-video-ep-label">Video Not Available</div>
@@ -314,7 +556,45 @@ function CoursePage({ course }) {
             )}
           </div>
 
-          {/* Video Info under the Player */}
+          {/* Course Video Notepad (immediately under the video) */}
+          <div className="sf-course-notepad-card">
+            <div className="sf-course-notepad-header">
+              <div>
+                <span className="sf-tool-kicker">Course Notepad</span>
+                <h3>Write Notes While Watching</h3>
+              </div>
+              <span className="sf-notepad-meta">
+                {courseNoteWords} {courseNoteWords === 1 ? "word" : "words"} • Auto-saved
+              </span>
+            </div>
+            <textarea
+              className="sf-course-notepad-textarea"
+              value={currentCourseNote}
+              onChange={(e) => handleCourseNoteChange(e.target.value)}
+              placeholder={`Jot down key takeaways for ${course.title}...`}
+              aria-label={`Notes for ${course.title}`}
+            />
+            <div className="sf-course-notepad-actions">
+              <button
+                type="button"
+                className="sf-btn-unenroll"
+                onClick={() => handleCourseNoteChange("")}
+                disabled={!currentCourseNote}
+              >
+                Clear
+              </button>
+              <button
+                type="button"
+                className="sf-btn-view-course sf-btn-enroll"
+                onClick={handleExportCourseNotes}
+                disabled={!currentCourseNote.trim()}
+              >
+                Export .txt
+              </button>
+            </div>
+          </div>
+
+          {/* Video Info under the Notepad */}
           <div className="sf-video-info-card">
             <div className="sf-video-info-header">
               <div className="sf-video-creator-group">
@@ -327,21 +607,8 @@ function CoursePage({ course }) {
                 </div>
               </div>
 
-              {/* Action Buttons: Reset to Beginning & Open in YouTube */}
+              {/* Action Button: Open in YouTube */}
               <div className="sf-video-actions-group">
-                <button
-                  type="button"
-                  className="sf-btn-video-action sf-btn-reset-video"
-                  onClick={handleResetToBeginning}
-                  title="Reset video playback to start"
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                    <polygon points="19 20 9 12 19 4 19 20"></polygon>
-                    <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" strokeWidth="2.5"></line>
-                  </svg>
-                  <span>Start (00:00:00)</span>
-                </button>
-
                 <a
                   href={`https://www.youtube.com/watch?v=${activeVideo?.youtubeId}&t=${activeStartSecond}s`}
                   target="_blank"
@@ -366,8 +633,31 @@ function CoursePage({ course }) {
               {activeVideo?.chaptersCount && (
                 <span className="sf-badge-pill">📑 {activeVideo.chaptersCount} Chapters</span>
               )}
-              <span className="sf-badge-pill">★ {activeVideo?.rating} Rating</span>
               <span className="sf-badge-pill">👁 {activeVideo?.views || "15M+ Views"}</span>
+            </div>
+
+            {/* Interactive Video Rating */}
+            <div className="sf-video-rating-row">
+              <span className="sf-video-rating-label">Rate this video:</span>
+              <div className="sf-video-stars" role="group" aria-label="Rate this video">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <button
+                    key={star}
+                    type="button"
+                    className={`sf-star-btn ${currentVideoRating >= star ? "filled" : ""}`}
+                    onClick={() => handleRateVideo(star)}
+                    aria-label={`Rate ${star} out of 5 stars`}
+                    aria-pressed={currentVideoRating === star}
+                  >
+                    ★
+                  </button>
+                ))}
+              </div>
+              {currentVideoRating > 0 && (
+                <span className="sf-video-rating-value">
+                  {currentVideoRating}/5 saved
+                </span>
+              )}
             </div>
 
             {/* Comprehensive Course Description */}
@@ -531,10 +821,6 @@ function CoursePage({ course }) {
                         <span>Duration:</span>
                         <strong>{opt.duration}</strong>
                       </div>
-                      <div className="sf-option-detail-row">
-                        <span>Rating:</span>
-                        <strong>★ {opt.rating} ({opt.views})</strong>
-                      </div>
                     </div>
 
                     <button
@@ -564,11 +850,13 @@ function CoursePage({ course }) {
 
       {/* In-Course Gemini AI Quiz Practice */}
       <div className="sf-course-quiz-wrap">
-        <AIQuizGenerator
-          key={`quiz-${course.id}`}
-          defaultTopic={course.title}
-          topicSuggestions={courseQuizSuggestions}
-        />
+        <Suspense fallback={<p>Loading AI quiz generator…</p>}>
+          <AIQuizGenerator
+            key={`quiz-${course.id}`}
+            defaultTopic={course.title}
+            topicSuggestions={courseQuizSuggestions}
+          />
+        </Suspense>
       </div>
     </div>
   );

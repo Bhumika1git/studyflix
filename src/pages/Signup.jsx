@@ -215,41 +215,39 @@ const Signup = () => {
           />
         </div>
 
-        <div className="form-row">
-          <select
-            name="designation"
-            value={formData.designation}
+        <div className="signup-dob-field">
+          <label htmlFor="signup-dob" className="signup-dob-label">
+            Date of Birth
+          </label>
+          <input
+            id="signup-dob"
+            type="date"
+            name="dob"
+            value={formData.dob}
             onChange={handleChange}
             required
+            max={today}
             disabled={loading}
-            className="form-input select-input"
-            style={{ color: formData.designation ? 'inherit' : '#999' }}
-          >
-            <option value="" disabled>Select Designation</option>
-            <option value="Student">Student</option>
-            <option value="Faculty">Faculty</option>
-            <option value="Administrator">Administrator</option>
-            <option value="Alumni">Alumni</option>
-          </select>
-
-          <div className="signup-dob-field">
-            <label htmlFor="signup-dob" className="signup-dob-label">
-              Date of Birth
-            </label>
-            <input
-              id="signup-dob"
-              type="date"
-              name="dob"
-              value={formData.dob}
-              onChange={handleChange}
-              required
-              max={today}
-              disabled={loading}
-              className="form-input signup-dob-input"
-              style={{ color: formData.dob ? 'inherit' : '#999' }}
-            />
-          </div>
+            className="form-input signup-dob-input"
+            style={{ color: formData.dob ? 'inherit' : '#999' }}
+          />
         </div>
+
+        <select
+          name="designation"
+          value={formData.designation}
+          onChange={handleChange}
+          required
+          disabled={loading}
+          className="form-input select-input"
+          style={{ color: formData.designation ? 'inherit' : '#999' }}
+        >
+          <option value="" disabled>Select Designation</option>
+          <option value="Student">Student</option>
+          <option value="Faculty">Faculty</option>
+          <option value="Administrator">Administrator</option>
+          <option value="Alumni">Alumni</option>
+        </select>
 
         <select
           name="stream"

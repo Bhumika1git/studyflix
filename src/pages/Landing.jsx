@@ -1,13 +1,15 @@
+import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import ThemeToggle from "../components/ThemeToggle";
 import StudyFlixLogo from "../components/StudyFlixLogo";
 import "./Landing.css";
 import StudySurface from "../components/StudySurface";
-import AttentionDrift from "../components/AttentionDrift";
-import HowItWorks from "../components/HowItWorks";
-import Features from "../components/Features";
-import FinalCta from "../components/FinalCta";
-import LandingFooter from "../components/LandingFooter";
+
+const AttentionDrift = lazy(() => import("../components/AttentionDrift"));
+const HowItWorks = lazy(() => import("../components/HowItWorks"));
+const Features = lazy(() => import("../components/Features"));
+const FinalCta = lazy(() => import("../components/FinalCta"));
+const LandingFooter = lazy(() => import("../components/LandingFooter"));
 
 /**
  * StudyFlix landing page.
@@ -84,12 +86,16 @@ export default function Landing() {
             <StudySurface/>
           </div>
         </section>
-        <AttentionDrift/>
-        <HowItWorks/>
-        <Features />
-        <FinalCta />
+        <Suspense fallback={null}>
+          <AttentionDrift />
+          <HowItWorks />
+          <Features />
+          <FinalCta />
+        </Suspense>
       </main>
-      <LandingFooter />
+      <Suspense fallback={null}>
+        <LandingFooter />
+      </Suspense>
     </div>
   );
 }

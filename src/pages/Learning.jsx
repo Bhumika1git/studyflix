@@ -1,48 +1,58 @@
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import ContinueLearningCard from "../components/ContinueLearningCard";
 import CourseCard from "../components/CourseCard";
-import StudyTools from "../components/StudyTools";
-import AIQuizGenerator from "../components/AIQuizGenerator";
-import LearningResources from "../components/LearningResources";
 import { COURSES, ALL_CATEGORIES } from "../data/coursesData";
 import {
   loadProgress,
   getContinueLearningData,
   getActualCourseProgress,
-  getCourseSyllabusProgress
+  getCourseSyllabusProgress,
+  getEnrolledCourseIds
 } from "../utils/progressStorage";
 import "../components/AIQuizGenerator.css";
 import "../styles/learning.css";
 
+const StudyTools = lazy(() => import("../components/StudyTools"));
+const StudyCalendar = lazy(() => import("../components/StudyCalendar"));
+const ScientificCalculator = lazy(() => import("../components/ScientificCalculator"));
+const AIQuizGenerator = lazy(() => import("../components/AIQuizGenerator"));
+
+const LEARNING_ANCHORS = [
+  { href: "#my-courses", label: "My Courses" },
+  { href: "#focus-timer", label: "Focus Timer" },
+  { href: "#checklist", label: "Checklist" },
+  { href: "#notepad", label: "Notepad" },
+  { href: "#study-calendar", label: "Calendar & Reminders" },
+  { href: "#calculator", label: "Calculator" },
+  { href: "#ai-quiz", label: "AI Quiz" }
+];
+
 export default function Learning() {
   const [progressState, setProgressState] = useState(loadProgress());
+  const [enrolledIds, setEnrolledIds] = useState(() => getEnrolledCourseIds());
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [canManageResources] = useState(() => {
-    try {
-      const savedUser = JSON.parse(localStorage.getItem("studyflix_user") || "null");
-      return savedUser?.role === "Administrator";
-    } catch {
-      return false;
-    }
-  });
 
-  // Reload progress on mount or whenever the window gains focus (e.g. returning from Course page)
+  // Reload progress & enrollments on mount or whenever the window gains focus
   useEffect(() => {
     const handleFocus = () => {
       setProgressState(loadProgress());
+      setEnrolledIds(getEnrolledCourseIds());
     };
     window.addEventListener("focus", handleFocus);
     return () => window.removeEventListener("focus", handleFocus);
   }, []);
 
   const continueData = getContinueLearningData(progressState);
+  const enrolledSet = new Set(enrolledIds);
+  const enrolledCourses = COURSES.filter((course) => enrolledSet.has(course.id));
 
-  // Filter courses by category
+  // Filter enrolled courses by category
   const filteredCourses =
     selectedCategory === "All"
-      ? COURSES
-      : COURSES.filter((course) => course.category === selectedCategory);
+      ? enrolledCourses
+      : enrolledCourses.filter((course) => course.category === selectedCategory);
 
   // Calculate total topics completed across all courses from syllabus progress
   const totalMasteredTopics = COURSES.reduce((acc, course) => {
@@ -67,10 +77,9 @@ export default function Learning() {
             jump through interactive timestamps, and track topic completion with your syllabus checklist.
           </p>
 
-          {/* Quick Stats Bar (Total Curriculum Hours REMOVED as specified) */}
           <div className="sf-stats-bar">
             <div className="sf-stat-item">
-              <span>📚 Active Courses:</span>
+              <span>📚 Available Courses:</span>
               <span className="sf-stat-number">{COURSES.length}</span>
             </div>
             <div className="sf-stat-item">
@@ -78,13 +87,22 @@ export default function Learning() {
               <span className="sf-stat-number">{totalMasteredTopics}</span>
             </div>
           </div>
+
+          {/* Quick Jump Anchors */}
+          <nav className="sf-anchor-bar" aria-label="Learning sections">
+            {LEARNING_ANCHORS.map((item) => (
+              <a key={item.href} href={item.href} className="sf-anchor-pill">
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </header>
 
         {/* Continue Learning Hero Section */}
         <ContinueLearningCard continueData={continueData} />
 
-        {/* Available Courses Section with Filter Pills */}
-        <section aria-label="Available Courses">
+        {/* Enrolled Courses Section */}
+        <section id="my-courses" aria-label="My Enrolled Courses">
           <div className="sf-section-header-wrap">
             <h2 className="sf-section-title">My Courses</h2>
 
@@ -104,22 +122,44 @@ export default function Learning() {
             </div>
           </div>
 
-          {/* Dynamic Course Grid */}
-          <div className="sf-courses-grid">
-            {filteredCourses.map((course) => (
-              <CourseCard
-                key={course.id}
-                course={course}
-                progressPercent={getActualCourseProgress(course.id)}
-              />
-            ))}
-          </div>
+          {filteredCourses.length > 0 ? (
+            <div className="sf-courses-grid">
+              {filteredCourses.map((course) => (
+                <CourseCard
+                  key={course.id}
+                  course={course}
+                  progressPercent={getActualCourseProgress(course.id)}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="sf-enrolled-empty">
+              <p>
+                {enrolledCourses.length === 0
+                  ? "You haven't enrolled in any courses yet."
+                  : `No enrolled courses in ${selectedCategory}.`}{" "}
+                <Link to="/course" style={{ color: "var(--accent)", fontWeight: 600 }}>
+                  Browse courses to enroll →
+                </Link>
+              </p>
+            </div>
+          )}
         </section>
 
-        <StudyTools />
-
-        <AIQuizGenerator />
-        <LearningResources canManage={canManageResources} />
+        <Suspense fallback={<p>Loading workspace…</p>}>
+          <div className="sf-learning-flow">
+            <StudyTools />
+            <div className="sf-flow-right">
+              <StudyCalendar />
+            </div>
+            <div className="sf-flow-left">
+              <ScientificCalculator />
+            </div>
+            <div id="ai-quiz" className="sf-flow-center" style={{ marginTop: "64px", scrollMarginTop: "90px" }}>
+              <AIQuizGenerator />
+            </div>
+          </div>
+        </Suspense>
       </main>
     </div>
   );

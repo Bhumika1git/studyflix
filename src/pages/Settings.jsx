@@ -197,8 +197,11 @@ const Settings = () => {
     showToast('Password updated and saved successfully!');
   };
 
-  const handleLogoutAllDevices = () => {
-    showToast('Logged out of all other 2 active device sessions.', 'info');
+  const handleLogout = () => {
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('studyflix_user');
+    localStorage.removeItem('studyflix_user_profile');
+    navigate('/login');
   };
 
   const handleConfirmDeleteAccount = () => {
@@ -380,16 +383,6 @@ const Settings = () => {
           </button>
         </div>
       </form>
-
-      <hr className="settings-divider settings-max-400" />
-      
-      <div className="text-center settings-max-400">
-        <h3 className="settings-subheading">Session Management</h3>
-        <p className="settings-description">Log out of all devices where your account is currently active.</p>
-        <button className="settings-btn settings-btn-outline" type="button" onClick={handleLogoutAllDevices}>
-          Log out of all other devices
-        </button>
-      </div>
 
       <hr className="settings-divider settings-max-400" />
       
@@ -600,6 +593,16 @@ const Settings = () => {
                 </li>
               ))}
             </ul>
+            <div style={{ padding: '16px 24px 0' }}>
+              <button
+                type="button"
+                className="settings-btn settings-btn-outline"
+                onClick={handleLogout}
+                style={{ width: '100%' }}
+              >
+                Log Out
+              </button>
+            </div>
           </div>
 
           {/* Content Area */}

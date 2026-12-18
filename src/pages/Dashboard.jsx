@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar";
 import { COURSES } from "../data/coursesData";
 import {
   getCourseSyllabusProgress,
+  getEnrolledCourseIds,
   loadProgress
 } from "../utils/progressStorage";
 import "../styles/learning.css";
@@ -17,9 +18,9 @@ const modules = [
   },
   {
     number: "02",
-    label: "Progress",
-    description: "Review your learning trail and completed work.",
-    path: "/progress"
+    label: "Resources",
+    description: "Access curated study PDFs, notes, and helpful references.",
+    path: "/resources"
   },
   {
     number: "03",
@@ -37,7 +38,9 @@ const modules = [
 
 function Dashboard() {
   const progressState = loadProgress();
-  const courseProgress = COURSES.map((course) => {
+  const enrolledSet = new Set(getEnrolledCourseIds());
+  const enrolledCourses = COURSES.filter((course) => enrolledSet.has(course.id));
+  const courseProgress = enrolledCourses.map((course) => {
     const courseModules = course.modules || course.episodes || [];
     let checkedMap = {};
     try {
