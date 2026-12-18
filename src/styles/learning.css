@@ -2804,37 +2804,17 @@
   font-size: 14px;
 }
 
-/* Staggered 65% left/right layout on Learning page */
-.sf-learning-flow .sf-tool-section-block:nth-child(odd),
-.sf-learning-flow .sf-flow-left {
-  width: 65%;
-  margin-right: auto;
-}
-
-.sf-learning-flow .sf-tool-section-block:nth-child(even),
-.sf-learning-flow .sf-flow-right {
-  width: 65%;
-  margin-left: auto;
-}
-
+/* Full-width layout on Learning page */
+.sf-learning-flow .sf-tool-section-block,
+.sf-learning-flow .sf-flow-left,
+.sf-learning-flow .sf-flow-right,
 .sf-learning-flow .sf-flow-center {
-  width: 65%;
-  margin-inline: auto;
+  width: 100%;
+  margin-inline: 0;
 }
 
 .sf-learning-flow .sf-flow-left {
   margin-top: 64px;
-}
-
-@media (max-width: 900px) {
-  .sf-learning-flow .sf-tool-section-block:nth-child(odd),
-  .sf-learning-flow .sf-tool-section-block:nth-child(even),
-  .sf-learning-flow .sf-flow-left,
-  .sf-learning-flow .sf-flow-right,
-  .sf-learning-flow .sf-flow-center {
-    width: 100%;
-    margin-inline: 0;
-  }
 }
 
 @media (max-width: 1024px) {
