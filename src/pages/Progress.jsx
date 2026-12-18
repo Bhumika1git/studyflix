@@ -163,9 +163,9 @@ function Progress() {
             <span className="sf-pulse-dot"></span>
             StudyFlix Resources
           </div>
-          <h1 className="sf-page-title">Learning Resources & Notepads</h1>
+          <h1 className="sf-page-title">All Your Knowledge. One Smart Space.</h1>
           <p className="sf-page-subtitle">
-            Browse curated study PDFs, references, and all your topic notepads in one place.
+            Collect knowledge. Organize ideas. Make learning yours.
           </p>
         </header>
 

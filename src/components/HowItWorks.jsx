@@ -9,14 +9,14 @@ function HowItWorks() {
         </span>
 
         <h2>
-          Less scrolling.
+          Less switching.
           <br />
-          More studying.
+          More learning.
         </h2>
 
         <p>
-          StudyFlix is designed around one simple idea:
-          make focused learning easier to start and easier to stick with.
+          StudyFlix brings your lectures, notes, resources, and study tools into
+          one unified workspace — so nothing breaks your flow.
         </p>
       </div>
 
@@ -27,8 +27,8 @@ function HowItWorks() {
           <div>
             <h3>FOCUS</h3>
             <p>
-              Choose one thing you want to accomplish.
-              No endless feed. No distractions.
+              Watch videos, write topic notes, and keep your PDFs in one place.
+              No tab chaos. No distractions.
             </p>
           </div>
         </article>
@@ -39,8 +39,8 @@ function HowItWorks() {
           <div>
             <h3>LEARN</h3>
             <p>
-              Break your learning into short,
-              focused sessions that respect your attention.
+              Stay in flow with built-in timers, checklists, and quizzes
+              designed around your courses.
             </p>
           </div>
         </article>

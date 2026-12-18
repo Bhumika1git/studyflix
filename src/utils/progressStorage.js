@@ -303,6 +303,32 @@ export function setCourseTrackPreference(courseId, optionId) {
   }
 }
 
+const LANGUAGE_PREF_KEY = "studyflix_course_languages_v1";
+
+export function getCourseLanguagePreference(courseId) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LANGUAGE_PREF_KEY) || "{}");
+    return raw && typeof raw === "object" && raw[courseId] === "hindi"
+      ? "hindi"
+      : "english";
+  } catch {
+    return "english";
+  }
+}
+
+export function setCourseLanguagePreference(courseId, language) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LANGUAGE_PREF_KEY) || "{}");
+    const next = {
+      ...(raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {}),
+      [courseId]: language === "hindi" ? "hindi" : "english"
+    };
+    localStorage.setItem(LANGUAGE_PREF_KEY, JSON.stringify(next));
+  } catch {
+    /* ignore storage errors */
+  }
+}
+
 export function clearCourseProgress(courseId) {
   try {
     localStorage.removeItem(`studyflix_syllabus_${courseId}`);

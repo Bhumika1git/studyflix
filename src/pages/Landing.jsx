@@ -61,7 +61,7 @@ export default function Landing() {
     <div className="landing-hero-content">
             <p 
             className="landing-hero-eyebrow">
-              For students who are tired of scrolling
+              Your Focus. Your Flow. Your Future.
             </p>
             <h1 id="landing-hero-title" className="landing-hero-title">
                               Your attention
@@ -70,8 +70,7 @@ export default function Landing() {
                               </h1>
 
             <p className="landing-hero-description">
-              StudyFlix turns scattered study time into focused learning —
-              without making learning feel like punishment.
+              Your goals deserve more than another distracted study session.
             </p>
 
             <div className="landing-hero-actions">

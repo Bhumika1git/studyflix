@@ -111,10 +111,9 @@ function Dashboard() {
         <section className="dashboard-hero" aria-labelledby="dashboard-title">
           <div className="dashboard-hero-copy">
             <p className="dashboard-kicker">StudyFlix / Student workspace</p>
-            <h1 id="dashboard-title">A little progress adds up.</h1>
+            <h1 id="dashboard-title">Your Goals. Your Grind. Your Growth.</h1>
             <p className="dashboard-hero-description">
-              Pick up a course, revisit a chapter, or find your next study
-              session. Your learning space is ready when you are.
+              Small steps today. Remarkable progress tomorrow.
             </p>
             <Link
               className="dashboard-primary-action"

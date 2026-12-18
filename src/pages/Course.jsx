@@ -18,8 +18,10 @@ import {
   clearCourseProgress,
   enrollCourse,
   getActualCourseProgress,
+  getCourseLanguagePreference,
   getCourseTrackPreference,
   getEnrolledCourseIds,
+  setCourseLanguagePreference,
   setCourseTrackPreference,
   unenrollCourse
 } from "../utils/progressStorage";
@@ -39,6 +41,7 @@ export default function Course() {
 function CourseCatalog() {
   const [enrolledIds, setEnrolledIds] = useState(() => getEnrolledCourseIds());
   const [enrollModalCourse, setEnrollModalCourse] = useState(null);
+  const [modalLanguage, setModalLanguage] = useState("english");
   const [modalTrackId, setModalTrackId] = useState("");
   const [modalRestartChoice, setModalRestartChoice] = useState("continue");
 
@@ -69,11 +72,21 @@ function CourseCatalog() {
   const handleOpenEnrollModal = (courseId) => {
     const targetCourse = COURSES.find((c) => c.id === courseId);
     if (!targetCourse) return;
-    const options = getCourseVideoOptions(courseId);
+    const savedLang = getCourseLanguagePreference(courseId);
+    const options = getCourseVideoOptions(courseId, savedLang);
     const savedTrack = getCourseTrackPreference(courseId);
-    setModalTrackId(savedTrack || options[0]?.id || "");
+    const matchingTrack = options.find((o) => o.id === savedTrack);
+    setModalLanguage(savedLang);
+    setModalTrackId(matchingTrack ? matchingTrack.id : options[0]?.id || "");
     setModalRestartChoice("continue");
     setEnrollModalCourse(targetCourse);
+  };
+
+  const handleModalLanguageChange = (nextLang) => {
+    setModalLanguage(nextLang);
+    if (!enrollModalCourse) return;
+    const options = getCourseVideoOptions(enrollModalCourse.id, nextLang);
+    setModalTrackId(options[0]?.id || "");
   };
 
   const handleConfirmEnroll = () => {
@@ -82,6 +95,7 @@ function CourseCatalog() {
     if (prevProg > 0 && modalRestartChoice === "restart") {
       clearCourseProgress(enrollModalCourse.id);
     }
+    setCourseLanguagePreference(enrollModalCourse.id, modalLanguage);
     if (modalTrackId) {
       setCourseTrackPreference(enrollModalCourse.id, modalTrackId);
     }
@@ -108,9 +122,9 @@ function CourseCatalog() {
             <span className="sf-pulse-dot"></span>
             StudyFlix Course Catalog
           </div>
-          <h1 className="sf-page-title">Courses</h1>
+          <h1 className="sf-page-title">Pick a Course. Build a Future.</h1>
           <p className="sf-page-subtitle">
-            Enroll in courses to pin them to My Courses, choose your learning track, and track joint progress.
+            Every new concept is another step towards who you want to become.
           </p>
         </header>
 
@@ -229,11 +243,28 @@ function CourseCatalog() {
           >
             <h3 id="enroll-modal-title">Enroll in {enrollModalCourse.title}</h3>
             <p className="sf-modal-subtitle">
-              Choose the learning track you want to study:
+              Choose your preferred language and learning track:
             </p>
 
+            <div className="sf-modal-lang-row" role="group" aria-label="Course language">
+              <button
+                type="button"
+                className={`sf-modal-lang-btn ${modalLanguage === "english" ? "active" : ""}`}
+                onClick={() => handleModalLanguageChange("english")}
+              >
+                English
+              </button>
+              <button
+                type="button"
+                className={`sf-modal-lang-btn ${modalLanguage === "hindi" ? "active" : ""}`}
+                onClick={() => handleModalLanguageChange("hindi")}
+              >
+                Hindi (Hinglish)
+              </button>
+            </div>
+
             <div className="sf-modal-track-list">
-              {getCourseVideoOptions(enrollModalCourse.id).map((opt) => (
+              {getCourseVideoOptions(enrollModalCourse.id, modalLanguage).map((opt) => (
                 <label
                   key={opt.id}
                   className={`sf-modal-track-option ${modalTrackId === opt.id ? "selected" : ""}`}
@@ -307,8 +338,15 @@ function CourseCatalog() {
 }
 
 function CoursePage({ course }) {
-  // Available 3 video options for this course
-  const videoOptions = useMemo(() => getCourseVideoOptions(course.id), [course.id]);
+  const [language, setLanguage] = useState(() =>
+    getCourseLanguagePreference(course.id)
+  );
+
+  // Available 3 video options for this course in the selected language
+  const videoOptions = useMemo(
+    () => getCourseVideoOptions(course.id, language),
+    [course.id, language]
+  );
 
   // Selected video option (defaults to saved enrollment preference or first option)
   const [selectedOptionId, setSelectedOptionId] = useState(
@@ -317,8 +355,8 @@ function CoursePage({ course }) {
 
   // Derive active video object
   const activeVideo = useMemo(
-    () => getCourseVideo(course, selectedOptionId) || videoOptions[0],
-    [course, selectedOptionId, videoOptions]
+    () => getCourseVideo(course, selectedOptionId, language) || videoOptions[0],
+    [course, selectedOptionId, language, videoOptions]
   );
 
   // Cued start time, autoplay-on-seek, and click-to-load facade for fast course open
@@ -363,6 +401,21 @@ function CoursePage({ course }) {
       .slice(0, 6);
     return [course.title, ...moduleTitles];
   }, [course]);
+
+  // Switch language (English / Hindi-Hinglish)
+  const handleLanguageChange = (nextLanguage) => {
+    setLanguage(nextLanguage);
+    setCourseLanguagePreference(course.id, nextLanguage);
+    const nextOptions = getCourseVideoOptions(course.id, nextLanguage);
+    const nextTrackId = nextOptions[0]?.id || null;
+    setSelectedOptionId(nextTrackId);
+    if (nextTrackId) {
+      setCourseTrackPreference(course.id, nextTrackId);
+    }
+    setActiveStartSecond(0);
+    setAutoplayOnSeek(false);
+    setIsPlayerLoaded(false);
+  };
 
   // Switch curated video option (does not auto-play until user clicks play or a timestamp)
   const handleSelectVideoOption = (optionId) => {
@@ -484,33 +537,40 @@ function CoursePage({ course }) {
         </div>
       </header>
 
-      {/* Main Course Layout: Learning Track Sidebar (Left) | Player + Notes + Info (Center) | Syllabus (Right) */}
-      <div className="sf-course-layout sf-course-layout-3col">
-        {/* Learning Track Sidebar */}
-        <aside className="sf-track-sidebar" aria-label="Learning Track Sidebar">
-          <h3 className="sf-track-sidebar-title">Learning Track</h3>
-          <div className="sf-track-sidebar-list">
-            {videoOptions.map((opt) => {
-              const isActive = activeVideo?.id === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  className={`sf-track-sidebar-btn ${isActive ? "active" : ""}`}
-                  onClick={() => handleSelectVideoOption(opt.id)}
-                >
-                  <span className="sf-track-sidebar-badge">{opt.badge}</span>
-                  <span className="sf-track-sidebar-meta">
-                    {opt.channel} • {opt.duration}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </aside>
-
-        {/* Center Column: Interactive Video Player, Notepad Immediately Below, Video Info, Chapters */}
+      {/* Main Course Layout: Player + Notepad + Info (Left) & Syllabus Checklist (Right) */}
+      <div className="sf-course-layout">
+        {/* Left Column: Language & Learning Track Dropdown Bar, Player, Notepad, Info, Chapters */}
         <section className="sf-player-container" aria-label="Interactive Video Learning Experience">
+          <div className="sf-video-top-controls">
+            <div className="sf-video-control-field">
+              <label htmlFor="course-language-select">Language:</label>
+              <select
+                id="course-language-select"
+                className="sf-course-select"
+                value={language}
+                onChange={(e) => handleLanguageChange(e.target.value)}
+              >
+                <option value="english">English</option>
+                <option value="hindi">Hindi (Hinglish)</option>
+              </select>
+            </div>
+
+            <div className="sf-video-control-field">
+              <label htmlFor="course-track-select">Learning Track:</label>
+              <select
+                id="course-track-select"
+                className="sf-course-select"
+                value={activeVideo?.id || ""}
+                onChange={(e) => handleSelectVideoOption(e.target.value)}
+              >
+                {videoOptions.map((opt) => (
+                  <option key={opt.id} value={opt.id}>
+                    {opt.badge} — {opt.channel}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
           {/* Responsive YouTube Embed Viewport (Click-to-load thumbnail facade for fast initial load) */}
           <div className="sf-video-viewport sf-youtube-viewport">
             {activeVideo?.youtubeId ? (

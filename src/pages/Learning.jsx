@@ -71,10 +71,9 @@ export default function Learning() {
             <span className="sf-pulse-dot"></span>
             StudyFlix Learning Hub
           </div>
-          <h1 className="sf-page-title">Continue your learning</h1>
+          <h1 className="sf-page-title">Lock In. Learn More. Level Up.</h1>
           <p className="sf-page-subtitle">
-            Pick up right where you left off. Choose your preferred learning style from 3 curated video tracks,
-            jump through interactive timestamps, and track topic completion with your syllabus checklist.
+            Focus isn&apos;t found. It&apos;s built, one session at a time.
           </p>
 
           <div className="sf-stats-bar">

@@ -75,6 +75,62 @@ export const COURSES = [
           "Practical, project-driven, live code-along approach building robust real-world applications and understanding production design patterns."
       }
     ],
+    hindiVideoOptions: [
+      {
+        id: "java-hi-best-overall",
+        badge: "🎯 Best Overall (Hinglish)",
+        label: "Best Overall (Hinglish)",
+        title: "Java Full Course in One Shot (Hinglish)",
+        instructor: "Shradha Khapra (Apna College)",
+        channel: "Apna College",
+        duration: "6h 15m",
+        totalSeconds: 22500,
+        views: "12M+ Views",
+        difficulty: "Beginner to Advanced",
+        youtubeId: "yRpLlJmRo2w",
+        youtubeUrl: "https://www.youtube.com/watch?v=yRpLlJmRo2w",
+        chaptersCount: 28,
+        hasTimestamps: false,
+        description:
+          "Hinglish placement-oriented Java course covering syntax, OOPs, recursion, and interview coding patterns."
+      },
+      {
+        id: "java-hi-beginner-friendly",
+        badge: "🌱 Beginner Friendly (Hinglish)",
+        label: "Beginner Friendly (Hinglish)",
+        title: "Java Tutorial for Beginners | Learn Java in 2 Hours",
+        instructor: "Shradha Khapra (Apna College)",
+        channel: "Apna College",
+        duration: "2h 04m",
+        totalSeconds: 7440,
+        views: "8M+ Views",
+        difficulty: "Beginner",
+        youtubeId: "UmnCZ7-9yDY",
+        youtubeUrl: "https://www.youtube.com/watch?v=UmnCZ7-9yDY",
+        chaptersCount: 20,
+        hasTimestamps: false,
+        description:
+          "Step-by-step Hinglish explanation of Java basics, JDK setup, loops, arrays, and methods."
+      },
+      {
+        id: "java-hi-hands-on-coding",
+        badge: "💻 Hands-on Coding (Hinglish)",
+        label: "Hands-on Coding (Hinglish)",
+        title: "Java Full Course in Hinglish | Complete Tutorial & Setup",
+        instructor: "Harry (CodeWithHarry)",
+        channel: "CodeWithHarry",
+        duration: "5h 45m",
+        totalSeconds: 20700,
+        views: "6M+ Views",
+        difficulty: "Intermediate",
+        youtubeId: "ntLJmHOJ0ME",
+        youtubeUrl: "https://www.youtube.com/watch?v=ntLJmHOJ0ME",
+        chaptersCount: 24,
+        hasTimestamps: false,
+        description:
+          "Hands-on Hinglish Java walkthrough covering JDK setup, OOP, collections, and coding exercises."
+      }
+    ],
     modules: [
       {
         id: "java-mod-1",
@@ -194,6 +250,62 @@ export const COURSES = [
         hasTimestamps: false,
         description:
           "Practical, project-driven, live code-along approach building a Mini project: shopping cart or dashboard using Context API, Reusable input components, and Async state flows."
+      }
+    ],
+    hindiVideoOptions: [
+      {
+        id: "react-hi-best-overall",
+        badge: "🎯 Best Overall (Hinglish)",
+        label: "Best Overall (Hinglish)",
+        title: "ReactJS Full Course | Learn Everything (Hinglish)",
+        instructor: "Sarthak Sharma (Sheryians)",
+        channel: "Sheryians Coding School",
+        duration: "7h 20m",
+        totalSeconds: 26400,
+        views: "5M+ Views",
+        difficulty: "Beginner to Advanced",
+        youtubeId: "3LRZRSIh_KE",
+        youtubeUrl: "https://www.youtube.com/watch?v=3LRZRSIh_KE",
+        chaptersCount: 22,
+        hasTimestamps: false,
+        description:
+          "Production-grade Hinglish React deep dive covering hooks, virtual DOM, state, routing, and real projects."
+      },
+      {
+        id: "react-hi-beginner-friendly",
+        badge: "🌱 Beginner Friendly (Hinglish)",
+        label: "Beginner Friendly (Hinglish)",
+        title: "React JS One Shot in Hinglish",
+        instructor: "Harry (CodeWithHarry)",
+        channel: "CodeWithHarry",
+        duration: "2h 15m",
+        totalSeconds: 8100,
+        views: "4M+ Views",
+        difficulty: "Beginner",
+        youtubeId: "RGKi6LSPDLU",
+        youtubeUrl: "https://www.youtube.com/watch?v=RGKi6LSPDLU",
+        chaptersCount: 14,
+        hasTimestamps: false,
+        description:
+          "Fast, beginner-friendly Hinglish introduction to JSX, props, state, and React Router."
+      },
+      {
+        id: "react-hi-hands-on-coding",
+        badge: "💻 Hands-on Coding (Hinglish)",
+        label: "Hands-on Coding (Hinglish)",
+        title: "React JS 19 Full Course in One Video (Hinglish)",
+        instructor: "Anil Sidhu (Code Step By Step)",
+        channel: "Code Step By Step",
+        duration: "5h 10m",
+        totalSeconds: 18600,
+        views: "2.5M+ Views",
+        difficulty: "Intermediate",
+        youtubeId: "LuNPCSNr-nE",
+        youtubeUrl: "https://www.youtube.com/watch?v=LuNPCSNr-nE",
+        chaptersCount: 18,
+        hasTimestamps: false,
+        description:
+          "Hands-on Hinglish React 19 course building components, hooks, forms, API calls, and state management."
       }
     ],
     modules: [
@@ -317,6 +429,62 @@ export const COURSES = [
           "Practical, project-driven, live code-along approach building 12 games and scripts including Mad Libs, Hangman, and Tic-Tac-Toe."
       }
     ],
+    hindiVideoOptions: [
+      {
+        id: "python-hi-best-overall",
+        badge: "🎯 Best Overall (Hinglish)",
+        label: "Best Overall (Hinglish)",
+        title: "Python Tutorial For Beginners in Hindi | Complete Course",
+        instructor: "Harry (CodeWithHarry)",
+        channel: "CodeWithHarry",
+        duration: "10h 52m",
+        totalSeconds: 39120,
+        views: "14M+ Views",
+        difficulty: "Beginner to Advanced",
+        youtubeId: "UrsmFxEIp5k",
+        youtubeUrl: "https://www.youtube.com/watch?v=UrsmFxEIp5k",
+        chaptersCount: 25,
+        hasTimestamps: false,
+        description:
+          "Complete Hinglish Python course covering variables, loops, functions, OOP, file I/O, and projects."
+      },
+      {
+        id: "python-hi-beginner-friendly",
+        badge: "🌱 Beginner Friendly (Hinglish)",
+        label: "Beginner Friendly (Hinglish)",
+        title: "Python One Shot for Beginners (Hinglish)",
+        instructor: "Shradha Khapra (Apna College)",
+        channel: "Apna College",
+        duration: "1h 12m",
+        totalSeconds: 4320,
+        views: "9M+ Views",
+        difficulty: "Beginner",
+        youtubeId: "vLqTf2b6GZw",
+        youtubeUrl: "https://www.youtube.com/watch?v=vLqTf2b6GZw",
+        chaptersCount: 12,
+        hasTimestamps: false,
+        description:
+          "Quick Hinglish Python crash course ideal for college beginners and exam prep."
+      },
+      {
+        id: "python-hi-hands-on-coding",
+        badge: "💻 Hands-on Coding (Hinglish)",
+        label: "Hands-on Coding (Hinglish)",
+        title: "Python Full Course with Practice Questions (Hinglish)",
+        instructor: "Shradha Khapra (Apna College)",
+        channel: "Apna College",
+        duration: "8h 30m",
+        totalSeconds: 30600,
+        views: "5M+ Views",
+        difficulty: "Intermediate",
+        youtubeId: "ERCMXc8x7mc",
+        youtubeUrl: "https://www.youtube.com/watch?v=ERCMXc8x7mc",
+        chaptersCount: 20,
+        hasTimestamps: false,
+        description:
+          "Hands-on Hinglish Python coding with practice questions covering OOP, file handling, and problem solving."
+      }
+    ],
     modules: [
       {
         id: "py-mod-1",
@@ -428,6 +596,62 @@ export const COURSES = [
         hasTimestamps: false,
         description:
           "Practical, project-driven, live code-along approach solving essential LeetCode coding patterns and interview questions."
+      }
+    ],
+    hindiVideoOptions: [
+      {
+        id: "dsa-hi-best-overall",
+        badge: "🎯 Best Overall (Java • Hinglish)",
+        label: "Best Overall (Java • Hinglish)",
+        title: "Data Structures and Algorithms (DSA) in Java",
+        instructor: "Navin Reddy (Telusko)",
+        channel: "Telusko",
+        duration: "6h 30m",
+        totalSeconds: 23400,
+        views: "4M+ Views",
+        difficulty: "Beginner to Advanced",
+        youtubeId: "4_HOnhB64Dg",
+        youtubeUrl: "https://www.youtube.com/watch?v=4_HOnhB64Dg",
+        chaptersCount: 24,
+        hasTimestamps: false,
+        description:
+          "Complete DSA course in Java covering arrays, searching, sorting, linked lists, stacks, queues, and trees."
+      },
+      {
+        id: "dsa-hi-beginner-friendly",
+        badge: "🌱 Beginner Friendly (Java • Hinglish)",
+        label: "Beginner Friendly (Java • Hinglish)",
+        title: "Java + DSA Interview Bootcamp",
+        instructor: "Kunal Kushwaha",
+        channel: "Kunal Kushwaha",
+        duration: "4h 10m",
+        totalSeconds: 15000,
+        views: "6M+ Views",
+        difficulty: "Beginner",
+        youtubeId: "rZ41y93P2Qo",
+        youtubeUrl: "https://www.youtube.com/watch?v=rZ41y93P2Qo",
+        chaptersCount: 18,
+        hasTimestamps: false,
+        description:
+          "Beginner-friendly Java + DSA roadmap covering core data structures, recursion, and interview prep."
+      },
+      {
+        id: "dsa-hi-hands-on-coding",
+        badge: "💻 Hands-on Coding (Java • Hinglish)",
+        label: "Hands-on Coding (Java • Hinglish)",
+        title: "Data Structures & Algorithms Using Java",
+        instructor: "Navin Reddy (Telusko)",
+        channel: "Telusko",
+        duration: "5h 15m",
+        totalSeconds: 18900,
+        views: "3M+ Views",
+        difficulty: "Intermediate",
+        youtubeId: "xWLxhF3b5P8",
+        youtubeUrl: "https://www.youtube.com/watch?v=xWLxhF3b5P8",
+        chaptersCount: 22,
+        hasTimestamps: false,
+        description:
+          "Hands-on Java implementation of sorting algorithms, binary search trees, hashing, and graphs."
       }
     ],
     modules: [
@@ -551,6 +775,62 @@ export const COURSES = [
           "Practical, project-driven, live code-along approach writing complex queries, joins, indexes, and database schemas."
       }
     ],
+    hindiVideoOptions: [
+      {
+        id: "dbms-hi-best-overall",
+        badge: "🎯 Best Overall (Hinglish)",
+        label: "Best Overall (Hinglish)",
+        title: "Complete DBMS in 1 Video (Hinglish)",
+        instructor: "Love Babbar (CodeHelp)",
+        channel: "CodeHelp - by Babbar",
+        duration: "11h 00m",
+        totalSeconds: 39600,
+        views: "5M+ Views",
+        difficulty: "Beginner to Advanced",
+        youtubeId: "dl00fOOYLOM",
+        youtubeUrl: "https://www.youtube.com/watch?v=dl00fOOYLOM",
+        chaptersCount: 30,
+        hasTimestamps: false,
+        description:
+          "Complete Hinglish DBMS placement course covering ER diagrams, normalization, SQL, indexing, and ACID."
+      },
+      {
+        id: "dbms-hi-beginner-friendly",
+        badge: "🌱 Beginner Friendly (Hinglish)",
+        label: "Beginner Friendly (Hinglish)",
+        title: "DBMS One Shot for College Exams (Hinglish)",
+        instructor: "Varun Singla (Gate Smashers)",
+        channel: "Gate Smashers",
+        duration: "4h 20m",
+        totalSeconds: 15600,
+        views: "7M+ Views",
+        difficulty: "Beginner",
+        youtubeId: "kBdlM6hNDAE",
+        youtubeUrl: "https://www.youtube.com/watch?v=kBdlM6hNDAE",
+        chaptersCount: 16,
+        hasTimestamps: false,
+        description:
+          "Exam-ready Hinglish DBMS overview of keys, relational algebra, normal forms, and transactions."
+      },
+      {
+        id: "dbms-hi-hands-on-coding",
+        badge: "💻 Hands-on Coding (Hinglish)",
+        label: "Hands-on Coding (Hinglish)",
+        title: "SQL Complete Course in One Shot (Hinglish)",
+        instructor: "Shradha Khapra (Apna College)",
+        channel: "Apna College",
+        duration: "3h 15m",
+        totalSeconds: 11700,
+        views: "6M+ Views",
+        difficulty: "Intermediate",
+        youtubeId: "hlGoQC332VM",
+        youtubeUrl: "https://www.youtube.com/watch?v=hlGoQC332VM",
+        chaptersCount: 18,
+        hasTimestamps: false,
+        description:
+          "Hands-on Hinglish SQL queries, joins, subqueries, constraints, and real database schemas."
+      }
+    ],
     modules: [
       {
         id: "db-mod-1",
@@ -612,17 +892,24 @@ export function getCourseById(courseId) {
 /**
  * Returns the exactly 3 curated video options for any course
  */
-export function getCourseVideoOptions(courseId) {
+export function getCourseVideoOptions(courseId, language = "english") {
   const course = getCourseById(courseId);
-  return course?.videoOptions || [];
+  if (!course) return [];
+  if (language === "hindi" && Array.isArray(course.hindiVideoOptions) && course.hindiVideoOptions.length) {
+    return course.hindiVideoOptions;
+  }
+  return course.videoOptions || [];
 }
 
 /**
- * Retrieves the currently active video option based on course & selectedOptionId
+ * Retrieves the currently active video option based on course, selectedOptionId & language
  */
-export function getCourseVideo(course, selectedOptionId) {
+export function getCourseVideo(course, selectedOptionId, language = "english") {
   if (!course) return null;
-  const options = course.videoOptions || [];
+  const options =
+    language === "hindi" && Array.isArray(course.hindiVideoOptions) && course.hindiVideoOptions.length
+      ? course.hindiVideoOptions
+      : course.videoOptions || [];
   if (!options.length) return null;
   if (!selectedOptionId) return options[0];
   const found = options.find((opt) => opt.id === selectedOptionId);

@@ -2817,6 +2817,87 @@
   margin-top: 64px;
 }
 
+/* Language & Learning Track dropdown bar over the video */
+.sf-video-top-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+  border-radius: var(--sf-radius-md);
+}
+
+.sf-video-control-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.sf-video-control-field:first-child {
+  flex: 0 0 auto;
+}
+
+.sf-video-control-field:first-child .sf-course-select {
+  width: auto;
+  min-width: 132px;
+}
+
+.sf-video-control-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.sf-video-control-field .sf-course-select {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Enrollment modal language selector */
+.sf-modal-lang-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sf-modal-lang-btn {
+  padding: 10px 12px;
+  border-radius: var(--sf-radius-md);
+  border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.sf-modal-lang-btn.active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .sf-video-top-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sf-video-control-field {
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 @media (max-width: 1024px) {
   .sf-course-quiz-wrap {
     padding: 0 20px 40px;

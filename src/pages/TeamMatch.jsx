@@ -373,12 +373,11 @@ const confirmDelete = () => {
           </p>
 
           <h1 className="teammatch-title">
-            Find Your Study Partners
+            Find Your Tribe. Ace the Climb.
           </h1>
 
           <p className="teammatch-description">
-            Connect with students who share your skills,
-            study habits and goals.
+            Some goals are easier to achieve when you don&apos;t chase them alone.
           </p>
 
 

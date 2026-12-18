@@ -10,34 +10,35 @@ function AttentionDrift() {
         <span className="attention-drift-label">THE PROBLEM</span>
 
         <h2 id="attention-drift-title">
-          Your attention rarely disappears all at once.
+          Studying shouldn't take ten open tabs.
         </h2>
 
         <p>
-          It leaks — one notification, one reel, one tab at a time.
+          Watch a video in one tab, jot notes in another, download a PDF,
+          switch tabs again — your flow breaks before you even start.
         </p>
       </div>
 
       <div className="attention-drift-timeline">
         <div className="attention-drift-item">
           <span>09:10</span>
-          <strong>I'll study.</strong>
+          <strong>Watches a video. Opens a notes app.</strong>
         </div>
 
         <div className="attention-drift-item">
-          <span>09:17</span>
-          <strong>Just one reel.</strong>
+          <span>09:18</span>
+          <strong>Downloads a PDF. Switches four tabs.</strong>
         </div>
 
         <div className="attention-drift-item">
-          <span>09:42</span>
-          <strong>Where did the time go?</strong>
+          <span>09:35</span>
+          <strong>Where did I save those notes?</strong>
         </div>
       </div>
 
       <div className="attention-drift-result">
-        <span>ATTENTION LOST</span>
-        <strong>32 min</strong>
+        <span>FLOW BROKEN</span>
+        <strong>12 tabs</strong>
       </div>
     </section>
   );
